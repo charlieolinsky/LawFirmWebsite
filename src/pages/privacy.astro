@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, mailHref } from '../config/site';
+---
+<Base title="Privacy" description="How the Olinsky Law Firm website handles the information you send.">
+  <PageHero title="Privacy note" />
+  <article class="container-page prose prose-lg mt-10 max-w-3xl prose-headings:font-serif prose-a:text-rust-600">
+    <h2>What we collect</h2>
+    <p>When you fill out our consultation form, we receive the details you enter, such as your name, phone number, email and a short description of your matter. The form is delivered to our office by email through a form service called Web3Forms.</p>
+    <h2>How we use it</h2>
+    <p>We use your information only to respond to your request and, if you become a client, to represent you. We do not sell or rent your information, and we do not add you to marketing lists without your permission.</p>
+    <h2>Cookies and analytics</h2>
+    <p>This website does not use advertising cookies. We may use a privacy-friendly analytics service that counts visits without cookies and without identifying you.</p>
+    <h2>Questions or removal requests</h2>
+    <p>To ask about the information we hold or to request that we delete a form submission, email <a href={mailHref(site.email.address)}>{site.email.address}</a> or call {site.phone.display}.</p>
+  </article>
+</Base>

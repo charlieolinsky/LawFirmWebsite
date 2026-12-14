@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import DealTimeline from '../../components/DealTimeline.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../config/site';
+import { guideUrl, byOrder, breadcrumbSchema } from '../../lib/guides';
+import Todo from '../../components/Todo.astro';
+
+const pages = (await getCollection('guides', (g) => g.data.area === 'real-estate' && g.data.kind === 'practice')).sort(byOrder);
+const intros: Record<string, string> = {
+  'buying-a-home': 'Contract review, title, coordination with your lender and representation at closing.',
+  'selling-a-home': 'We draft the contract, clear title issues early and get you to a smooth closing.',
+  'co-ops-and-condos': 'Board packages, building reviews, recognition agreements and closings with the managing agent.',
+  'short-sales-and-foreclosures': 'Short sale approvals, foreclosure-related sales and bank-owned (REO) purchases.',
+  'commercial-real-estate': 'Mixed-use, investment and commercial property purchases, sales and financing.',
+};
+const extra = [
+  { title: 'Lender representation', text: 'We represent banks and lenders at closing, reviewing title and making sure loan documents are properly signed and recorded.', topic: 'lender' },
+  { title: 'Real estate disputes', text: 'Help when a deal goes wrong, such as a disputed down payment or a problem with title or the property.', topic: 'litigation' },
+];
+---
+<Base
+  title="Real Estate Attorney on Staten Island"
+  description="Real estate attorney for buyers, sellers and lenders on Staten Island and across New York City: houses, co-ops, condos, short sales and commercial property."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Real Estate', path: '/real-estate/' }])]}
+>
+  <PageHero
+    eyebrow="Real estate"
+    title="Real estate closings, handled with care"
+    lead={`We represent buyers, sellers and lenders in residential and commercial transactions in ${site.serviceArea.short}.`}
+  >
+    <Todo note={site.serviceArea.todo} />
+  </PageHero>
+
+  <section class="container-page mt-14">
+    <h2 class="text-3xl">What we handle</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {pages.map((g) => <ServiceCard title={g.data.cardTitle} text={intros[g.id] ?? g.data.description} href={guideUrl(g)} />)}
+      {extra.map((e) => <ServiceCard title={e.title} text={e.text} href={`/contact/?topic=${e.topic}`} linkLabel="Ask us about it" />)}
+    </div>
+    <Todo block note="Lender representation and real estate disputes come from the current site. Confirm the firm still takes this work." />
+  </section>
+
+  <section class="container-page mt-20">
+    <p class="eyebrow">Buying a home</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl">From accepted offer to closing day</h2>
+    <p class="mt-3 max-w-2xl text-lg text-ink-600">A typical financed purchase in five steps. Read the <a class="font-semibold text-rust-600 hover:underline" href="/guides/what-happens-at-a-new-york-closing/">full closing guide</a> for the details.</p>
+    <DealTimeline />
+  </section>
+
+  <section class="container-page mt-20">
+    <div class="rounded-2xl border border-rust-200 bg-rust-50 p-8">
+      <h2 class="text-2xl">For agents, loan officers and title closers</h2>
+      <p class="mt-2 max-w-3xl leading-relaxed text-ink-700">
+        We answer calls, return contracts promptly and keep every party informed through the deal. Send your clients
+        our way, and they will be in good hands.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand topic="buying" />
+</Base>

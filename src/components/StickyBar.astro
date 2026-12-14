@@ -1,0 +1,19 @@
+---
+import { site, telHref, smsHref } from '../config/site';
+import Phone from '@lucide/astro/icons/phone';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
+---
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-ink-800 bg-ink-900 text-white lg:hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+  <nav aria-label="Quick contact" class="grid grid-cols-3 text-sm font-semibold">
+    <a href={telHref(site.phone.tel)} class="flex flex-col items-center gap-1 py-3 hover:bg-ink-800">
+      <Phone size={20} aria-hidden="true" /> Call
+    </a>
+    <a href={smsHref(site.text.sms)} class="flex flex-col items-center gap-1 border-x border-ink-700 py-3 hover:bg-ink-800">
+      <MessageSquare size={20} aria-hidden="true" /> Text
+    </a>
+    <a href="/contact/" class="flex flex-col items-center gap-1 bg-rust-300 py-3 text-ink-950 hover:bg-rust-200">
+      <CalendarCheck size={20} aria-hidden="true" /> Consultation
+    </a>
+  </nav>
+</div>

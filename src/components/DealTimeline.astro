@@ -1,0 +1,18 @@
+---
+const steps = [
+  { title: 'Accepted offer', text: 'You agree on a price through the agents. We are retained and request the contract from the seller\'s attorney. Schedule your inspection and apply for your mortgage.' },
+  { title: 'Contract signed', text: 'We review and negotiate the contract. You sign and send the down payment to be held in escrow, then the seller signs.' },
+  { title: 'Mortgage and title', text: 'Your lender issues a commitment while we review the title report and clear any problems. Co-op buyers go through the board.' },
+  { title: 'Clear to close', text: 'The lender gives final approval and the closing is scheduled. We confirm the figures with you and you do a final walk-through.' },
+  { title: 'Closing day', text: 'Everyone signs, funds are exchanged, the seller is paid off, and you get the keys. The deed is then recorded.' },
+];
+---
+<ol class="relative mt-8 grid gap-6 md:grid-cols-5 md:gap-4">
+  {steps.map((s, i) => (
+    <li class="card relative md:p-5">
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-rust-500 font-serif text-lg font-bold text-white">{i + 1}</span>
+      <h3 class="mt-4 text-lg">{s.title}</h3>
+      <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-600">{s.text}</p>
+    </li>
+  ))}
+</ol>

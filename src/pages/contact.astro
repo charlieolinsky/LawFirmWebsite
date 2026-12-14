@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+import { site, helpTopics, telHref, smsHref, mailHref, fullAddress } from '../config/site';
+import Phone from '@lucide/astro/icons/phone';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Clock from '@lucide/astro/icons/clock';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+
+const areas = [...new Set(helpTopics.map((t) => t.area))];
+const input = 'mt-1.5 block w-full rounded-md border border-ink-300 bg-white px-3.5 py-2.5 text-ink-900 shadow-sm focus:border-rust-500 focus:outline-none focus:ring-2 focus:ring-rust-200';
+const label = 'block font-semibold text-ink-900';
+---
+<Base title="Request a Consultation" description="Tell us about your real estate or estate planning matter and Olinsky Law Firm will call you back to set up a consultation.">
+  <PageHero eyebrow="Contact" title="Request a consultation" lead="Tell us a little about what you need. We will call you back to talk it through and, if it makes sense, set a time to meet." />
+
+  <div class="container-page mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading" class="sr-only">Consultation request form</h2>
+      <Todo block note={site.form.todo} />
+
+      <form action="https://api.web3forms.com/submit" method="POST" class="card mt-4 space-y-6 p-6 sm:p-8">
+        <input type="hidden" name="access_key" value={site.form.web3formsKey} />
+        <input type="hidden" name="subject" value="New consultation request from olinskylawfirm.com" />
+        <input type="hidden" name="from_name" value="Olinsky Law Firm website" />
+        <input type="hidden" name="redirect" value={`${site.url}/thanks/`} />
+        <!-- Spam trap: real visitors never see or tick this. -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="name" class={label}>Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required class={input} />
+          </div>
+          <div>
+            <label for="phone" class={label}>Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required class={input} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="email" class={label}>Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required class={input} />
+          </div>
+        </div>
+
+        <div>
+          <label for="topic" class={label}>What can we help with?</label>
+          <select id="topic" name="help_with" required class={input}>
+            <option value="">Choose one</option>
+            {areas.map((area) => (
+              <optgroup label={area}>
+                {helpTopics.filter((t) => t.area === area).map((t) => <option value={t.label} data-key={t.key}>{t.label}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="timeline" class={label}>Timeline</label>
+            <select id="timeline" name="timeline" class={input}>
+              <option>Just exploring</option>
+              <option>Within the next month</option>
+              <option>In 1 to 3 months</option>
+              <option>I already have a contract or closing date</option>
+              <option>Urgent</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div>
+            <label for="location" class={label}>Property location <span class="font-normal text-ink-500">(if any)</span></label>
+            <input id="location" name="property_location" type="text" placeholder="Neighborhood, town or county" class={input} />
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class={label}>Best way to reach you</legend>
+          <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+            {['Phone call', 'Text message', 'Email'].map((m, i) => (
+              <label class="inline-flex items-center gap-2">
+                <input type="radio" name="preferred_contact" value={m} checked={i === 0} class="h-4 w-4 accent-rust-500" /> {m}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="message" class={label}>Briefly, what is going on? <span class="font-normal text-ink-500">(optional)</span></label>
+          <textarea id="message" name="message" rows="5" class={input} placeholder="For example: we have an accepted offer on a house in Great Kills and need an attorney for the contract."></textarea>
+          <p class="mt-1.5 text-sm text-ink-500">Please keep it general. Do not include account numbers or other confidential details.</p>
+        </div>
+
+        <div>
+          <label for="source" class={label}>How did you hear about us? <span class="font-normal text-ink-500">(optional)</span></label>
+          <select id="source" name="heard_about_us" class={input}>
+            <option value="">Choose one</option>
+            <option>Google search or Google Maps</option>
+            <option>My real estate agent</option>
+            <option>My lender or mortgage broker</option>
+            <option>Friend or family member</option>
+            <option>I am a past client</option>
+            <option>Social media</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <label class="flex items-start gap-3 text-sm leading-relaxed text-ink-700">
+          <input type="checkbox" name="acknowledged" value="Yes" required class="mt-1 h-4 w-4 shrink-0 accent-rust-500" />
+          <span>I understand that sending this form does not make Olinsky Law Firm my attorney, and that I should not send confidential information until the firm agrees to represent me.</span>
+        </label>
+
+        <button type="submit" class="btn-primary w-full sm:w-auto">Send request</button>
+        <p class="text-xs text-ink-500">Your details are used only to respond to your request. See our <a class="underline" href="/privacy/">privacy note</a>.</p>
+      </form>
+    </section>
+
+    <aside class="space-y-6">
+      <div class="card space-y-4">
+        <h2 class="text-xl">Prefer to call or text?</h2>
+        <a href={telHref(site.phone.tel)} class="flex items-start gap-3 hover:text-rust-600"><Phone size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{site.phone.display}</span></span></a>
+        <a href={smsHref(site.text.sms)} class="flex items-start gap-3 hover:text-rust-600"><MessageSquare size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Text</span><span class="font-semibold">{site.text.display}</span></span></a>
+        <Todo note={site.text.todo} />
+        <a href={mailHref(site.email.address)} class="flex items-start gap-3 break-all hover:text-rust-600"><Mail size={20} class="mt-0.5 shrink-0 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Email</span><span class="font-semibold">{site.email.address}</span></span></a>
+        <Todo note={site.email.todo} />
+        <a href={site.address.mapsUrl} class="flex items-start gap-3 hover:text-rust-600"><MapPin size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{fullAddress}</span></span></a>
+        <div class="flex items-start gap-3"><Clock size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Hours</span><span class="font-semibold">{site.hours.display}</span><span class="block text-sm text-ink-600">{site.afterHours.display}</span></span></div>
+        <Todo note={site.hours.todo} />
+      </div>
+      <div class="rounded-xl border border-wine-600/30 bg-rust-50 p-5 text-sm leading-relaxed text-ink-800">
+        <p class="flex items-center gap-2 font-semibold text-wine-700"><ShieldCheck size={18} aria-hidden="true" /> Protect yourself from wire fraud</p>
+        <p class="mt-2">We will never send or change wiring instructions by email. Before you wire money for a closing, call our office at a number you already know to confirm.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    // Pre-select "What can we help with?" from links like /contact/?topic=buying
+    (function () {
+      var key = new URLSearchParams(location.search).get('topic');
+      if (!key) return;
+      var opt = document.querySelector('#topic option[data-key="' + CSS.escape(key) + '"]');
+      if (opt) opt.selected = true;
+    })();
+  </script>
+</Base>

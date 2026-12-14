@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, ui-serif, serif;
+
+  /* Warm palette carried over from the current site: espresso browns for text,
+     rust orange (#b83b15, #973000) as the accent and burgundy (#8b1d1d) for depth. */
+  --color-ink-50: #faf6f3;
+  --color-ink-100: #f1e9e3;
+  --color-ink-200: #e0d2c7;
+  --color-ink-300: #c4ad9c;
+  --color-ink-500: #87705f;
+  --color-ink-600: #6b5547;
+  --color-ink-700: #4e3c31;
+  --color-ink-800: #3a2c24;
+  --color-ink-900: #2a1f19;
+  --color-ink-950: #1c1410;
+
+  --color-rust-50: #fdf3ee;
+  --color-rust-100: #fae2d5;
+  --color-rust-200: #f4c2a8;
+  --color-rust-300: #eb9a73;
+  --color-rust-500: #b83b15;
+  --color-rust-600: #973000;
+  --color-rust-700: #7a2700;
+
+  --color-wine-600: #8b1d1d;
+  --color-wine-700: #6e1616;
+  --color-wine-800: #521010;
+
+  --color-paper: #fdfaf7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink-800 antialiased;
+  }
+  h1, h2, h3, .font-display {
+    @apply font-serif text-ink-900;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-rust-500);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* Custom utilities (Tailwind v4 needs @utility so they can be combined with @apply). */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-rust-500 text-white hover:bg-rust-600;
+}
+@utility btn-accent {
+  @apply btn bg-rust-300 text-ink-950 hover:bg-rust-200;
+}
+@utility btn-outline {
+  @apply btn border border-ink-300 bg-white text-ink-900 hover:border-ink-900;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/40 text-white hover:bg-white/10;
+}
+@utility eyebrow {
+  @apply text-sm font-semibold uppercase tracking-[0.14em] text-rust-600;
+}
+@utility card {
+  @apply rounded-xl border border-ink-100 bg-white p-6 shadow-sm;
+}
+
+/* A value or sentence that still needs the client's answer. */
+@utility todo {
+  @apply rounded-sm bg-yellow-100 px-1 text-yellow-950 outline-1 outline-dashed outline-yellow-500;
+  font-style: normal;
+  &::before {
+    content: 'To confirm: ';
+    font-weight: 600;
+  }
+}
+@utility todo-block {
+  @apply mt-3 rounded-lg border-2 border-dashed border-yellow-400 bg-yellow-50 p-4 text-sm text-yellow-950;
+}

@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Todo from '../components/Todo.astro';
+import { site, telHref } from '../config/site';
+import { guideUrl, byOrder } from '../lib/guides';
+import Phone from '@lucide/astro/icons/phone';
+import House from '@lucide/astro/icons/house';
+import KeyRound from '@lucide/astro/icons/key-round';
+import Building from '@lucide/astro/icons/building';
+import ScrollText from '@lucide/astro/icons/scroll-text';
+import Landmark from '@lucide/astro/icons/landmark';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Check from '@lucide/astro/icons/check';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Star from '@lucide/astro/icons/star';
+
+const all = (await getCollection('guides')).sort(byOrder);
+const realEstate = all.filter((g) => g.data.area === 'real-estate' && g.data.kind === 'practice');
+const estate = all.filter((g) => g.data.area === 'estate-planning' && g.data.kind === 'practice');
+const inDepth = all.filter((g) => g.data.kind === 'in-depth');
+
+const quickPicks = [
+  { label: 'I\'m buying a home', topic: 'buying', icon: House },
+  { label: 'I\'m selling a home', topic: 'selling', icon: KeyRound },
+  { label: 'Co-op or condo', topic: 'co-op-condo', icon: Building },
+  { label: 'I need a will', topic: 'will', icon: ScrollText },
+  { label: 'A loved one has passed', topic: 'probate', icon: Landmark },
+  { label: 'Something else', topic: 'other', icon: MessageSquare },
+];
+---
+<Base title={site.name} description={site.description}>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-ink-950 text-white">
+    <picture>
+      <source srcset="/images/hero.webp" type="image/webp" />
+      <img src="/images/hero.jpg" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover object-left opacity-90" fetchpriority="high" />
+    </picture>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-l from-ink-950/95 via-ink-950/85 to-wine-800/50"></div>
+    <div class="container-page flex min-h-[34rem] items-center py-20">
+      <div class="ml-auto max-w-2xl">
+        <p class="text-sm font-semibold uppercase tracking-[0.16em] text-rust-300">Staten Island real estate and estate planning attorney</p>
+        <h1 class="mt-4 text-4xl leading-tight text-white sm:text-6xl">Your closing and your family's plans, handled personally.</h1>
+        <p class="mt-6 text-lg leading-relaxed text-ink-100">
+          Olinsky Law Firm represents buyers, sellers and lenders in New York real estate transactions and helps families
+          prepare wills and settle estates. You work directly with {site.attorney.name}, admitted in New York and New Jersey.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact/" class="btn-primary">Request a consultation</a>
+          <a href={telHref(site.phone.tel)} class="btn-outline-light"><Phone size={18} aria-hidden="true" /> Call {site.phone.display}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick picks -->
+  <section class="container-page -mt-10 relative">
+    <div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-lg sm:p-8">
+      <h2 class="text-2xl">How can we help?</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        {quickPicks.map((p) => (
+          <li>
+            <a href={`/contact/?topic=${p.topic}`} class="flex h-full flex-col items-start gap-3 rounded-xl border border-ink-100 bg-ink-50 p-4 font-semibold text-ink-900 transition hover:border-rust-300 hover:bg-rust-50">
+              <p.icon size={22} class="text-rust-600" aria-hidden="true" />
+              <span>{p.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Facts strip -->
+  <section class="container-page mt-16">
+    <dl class="grid gap-6 rounded-2xl bg-ink-900 px-6 py-8 text-white sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
+      <div><dt class="text-sm text-ink-300">Working in real estate law</dt><dd class="mt-1 font-serif text-2xl">Since the 1990s</dd></div>
+      <div><dt class="text-sm text-ink-300">Admitted to practice in</dt><dd class="mt-1 font-serif text-2xl">New York and New Jersey</dd></div>
+      <div><dt class="text-sm text-ink-300">Transactions</dt><dd class="mt-1 font-serif text-2xl">Houses, co-ops, condos, commercial</dd></div>
+      <div><dt class="text-sm text-ink-300">Available</dt><dd class="mt-1 font-serif text-2xl">Evenings and weekends</dd><Todo note="Plan question 8: OK to promise this?" /></div>
+    </dl>
+  </section>
+
+  <!-- Practice areas -->
+  <section class="container-page mt-20 grid gap-8 lg:grid-cols-2">
+    <div class="card p-8">
+      <p class="eyebrow">Real estate</p>
+      <h2 class="mt-2 text-3xl">Buying, selling and financing property</h2>
+      <p class="mt-3 leading-relaxed text-ink-600">
+        From the accepted offer to the closing table, we protect your interests, keep your agent and lender informed,
+        and make sure nothing is left to chance.
+      </p>
+      <ul class="mt-5 space-y-2">
+        {realEstate.map((g) => (
+          <li><a href={guideUrl(g)} class="flex items-center gap-2 font-medium text-ink-800 hover:text-rust-600"><Check size={18} class="text-rust-500" aria-hidden="true" /> {g.data.cardTitle}</a></li>
+        ))}
+      </ul>
+      <a href="/real-estate/" class="btn-outline mt-6">Real estate services <ArrowRight size={16} aria-hidden="true" /></a>
+    </div>
+    <div class="card p-8">
+      <p class="eyebrow">Estate planning</p>
+      <h2 class="mt-2 text-3xl">Planning ahead and settling estates</h2>
+      <p class="mt-3 leading-relaxed text-ink-600">
+        Clear, properly signed documents that protect your family, and steady guidance through Surrogate's Court
+        when a loved one passes.
+      </p>
+      <ul class="mt-5 space-y-2">
+        {estate.map((g) => (
+          <li><a href={guideUrl(g)} class="flex items-center gap-2 font-medium text-ink-800 hover:text-rust-600"><Check size={18} class="text-rust-500" aria-hidden="true" /> {g.data.cardTitle}</a></li>
+        ))}
+      </ul>
+      <a href="/estate-planning/" class="btn-outline mt-6">Estate planning services <ArrowRight size={16} aria-hidden="true" /></a>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="container-page mt-20">
+    <h2 class="text-3xl sm:text-4xl">Why clients and referral partners work with us</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div>
+        <h3 class="text-xl">You work with the attorney</h3>
+        <p class="mt-2 leading-relaxed text-ink-600">Michele handles your matter herself, with a small team that knows your file. You will not be passed from desk to desk.</p>
+      </div>
+      <div>
+        <h3 class="text-xl">Everyone stays informed</h3>
+        <p class="mt-2 leading-relaxed text-ink-600">We keep you, your agent, your lender and the other attorneys up to date, so problems are solved early and closings stay on schedule.</p>
+      </div>
+      <div>
+        <h3 class="text-xl">One firm for home and family</h3>
+        <p class="mt-2 leading-relaxed text-ink-600">The same office that closes on your home can prepare your will, and help your family when it is time to settle an estate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="container-page mt-20">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Guides</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl">Plain-language answers</h2>
+      </div>
+      <a href="/guides/" class="font-semibold text-rust-600 hover:underline">All guides</a>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {inDepth.map((g) => (
+        <a href={guideUrl(g)} class="card group transition hover:border-rust-300 hover:shadow-md">
+          <h3 class="text-xl group-hover:text-rust-600">{g.data.cardTitle}</h3>
+          <p class="mt-2 leading-relaxed text-ink-600">{g.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="container-page mt-20">
+    <div class="flex flex-col items-start gap-4 rounded-2xl border border-ink-100 bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <div class="flex gap-1 text-rust-500" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Star size={20} fill="currentColor" />)}</div>
+        <h2 class="mt-3 text-2xl">Worked with us? We would be grateful for a review.</h2>
+        <p class="mt-1 text-ink-600">Reviews help other Staten Island families find the right attorney.</p>
+        <Todo block note="Optionally add 2 or 3 real client reviews here (with the clients' permission, and with the past-results disclaimer). Never invent or edit reviews." />
+      </div>
+      <a href="/review/" class="btn-outline shrink-0">Leave a Google review</a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { faqSchema } from '../lib/guides';
+
+const todo = (note: string) => `<span class="todo">${note}</span>`;
+
+const faqs = [
+  {
+    q: 'How much do you charge?',
+    a: todo('How fees are quoted for closings, wills and estates, and whether the first consultation is free (plan question 8)'),
+  },
+  {
+    q: 'What areas do you serve?',
+    a: `We represent clients in ${site.serviceArea.short}. Our office is on Staten Island. ${todo(site.serviceArea.todo)}`,
+  },
+  {
+    q: 'Can I reach you after hours or on weekends?',
+    a: `${site.afterHours.display} ${todo(site.afterHours.todo)}`,
+  },
+  {
+    q: 'Do I really need a lawyer to buy or sell a home in New York?',
+    a: 'In New York City and the surrounding area, buyers and sellers are customarily represented by attorneys, who prepare and negotiate the contract, review title and handle the closing. The contract is where most of your protection comes from, so it is worth having someone on your side before you sign.',
+  },
+  {
+    q: 'Do you work with my real estate agent and lender?',
+    a: 'Yes. We coordinate with your agent, mortgage broker or loan officer, the other side\'s attorney and the title company, and keep everyone informed through the deal.',
+  },
+  {
+    q: 'Do you handle New Jersey matters?',
+    a: 'Michele is admitted in both New York and New Jersey. Contact us to discuss your New Jersey matter.',
+  },
+  {
+    q: 'How do I get started?',
+    a: `Fill out the <a href="/contact/">consultation request form</a> or call us at ${site.phone.display}. We will call you back to talk about your situation and set a time to meet if needed.`,
+  },
+  {
+    q: 'What should I bring to the first meeting?',
+    a: 'For a purchase or sale, bring the deal sheet or listing details and your agent\'s contact information. For a will, bring a list of your main assets and the names of the people you want to include. For an estate, bring the death certificate, the will if there is one, and recent statements for the deceased person\'s accounts.',
+  },
+  {
+    q: 'Does contacting you make you my lawyer?',
+    a: 'No. Contacting us through this website, by email or by phone does not create an attorney-client relationship. We represent you only after we have agreed to do so, usually in a written engagement letter. Please do not send confidential details until then.',
+  },
+];
+---
+<Base title="Frequently Asked Questions" description="Answers to common questions about working with Olinsky Law Firm: fees, service area, availability and how to get started." schema={faqSchema(faqs)}>
+  <PageHero eyebrow="FAQ" title="Frequently asked questions" lead="Questions about a specific type of matter? Each practice page and guide also has its own questions and answers." />
+  <div class="container-page max-w-4xl">
+    <FaqList faqs={faqs} heading="General questions" />
+  </div>
+  <CtaBand />
+</Base>

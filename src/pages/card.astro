@@ -1,0 +1,44 @@
+---
+/**
+ * Landing page for the firm's NFC tap cards and QR codes: point the cards at
+ * https://olinskylawfirm.com/card/ . One screen, big buttons, no menus.
+ */
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { site, telHref, smsHref, mailHref } from '../config/site';
+import Phone from '@lucide/astro/icons/phone';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Mail from '@lucide/astro/icons/mail';
+import UserPlus from '@lucide/astro/icons/user-plus';
+import Star from '@lucide/astro/icons/star';
+import CalendarCheck from '@lucide/astro/icons/calendar-check';
+import House from '@lucide/astro/icons/house';
+
+const reviewHref = site.googleReviewUrl || '/review/';
+const btn = 'flex items-center gap-4 rounded-xl px-5 py-4 text-lg font-semibold shadow-sm transition';
+---
+<Base title="Contact Card" description={`Call, text, email or save the contact details for ${site.name}.`} noindex bare>
+  <div class="min-h-screen bg-gradient-to-b from-wine-800 via-ink-950 to-ink-950 px-5 py-10 text-white">
+    <div class="mx-auto max-w-md">
+      <div class="text-center">
+        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-rust-500 to-wine-700 font-serif text-4xl ring-4 ring-white/10">MO</div>
+        <h1 class="mt-5 text-3xl text-white">{site.attorney.name}</h1>
+        <p class="mt-1 text-rust-200">Olinsky Law Firm, P.C.</p>
+        <p class="mt-1 text-sm text-ink-300">Real estate and estate planning, Staten Island</p>
+      </div>
+
+      <nav aria-label="Contact options" class="mt-8 space-y-3">
+        <a href={telHref(site.phone.tel)} class={`${btn} bg-rust-500 hover:bg-rust-600`}><Phone aria-hidden="true" /> Call the office</a>
+        <a href={smsHref(site.text.sms)} class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><MessageSquare class="text-rust-600" aria-hidden="true" /> Send a text</a>
+        <a href={mailHref(site.email.address)} class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><Mail class="text-rust-600" aria-hidden="true" /> Email</a>
+        <a href="/olinsky-law-firm.vcf" download="Olinsky-Law-Firm.vcf" class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><UserPlus class="text-rust-600" aria-hidden="true" /> Save contact</a>
+        <a href="/contact/" class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><CalendarCheck class="text-rust-600" aria-hidden="true" /> Request a consultation</a>
+        <a href={reviewHref} class={`${btn} border border-white/25 hover:bg-white/10`}><Star class="text-rust-300" aria-hidden="true" /> Leave us a Google review</a>
+        <a href="/" class={`${btn} border border-white/25 hover:bg-white/10`}><House class="text-rust-300" aria-hidden="true" /> Visit our website</a>
+      </nav>
+
+      <div class="mt-6 text-ink-950"><Todo block note={site.text.todo} /></div>
+      <p class="mt-8 text-center text-xs text-ink-300">Attorney Advertising</p>
+    </div>
+  </div>
+</Base>

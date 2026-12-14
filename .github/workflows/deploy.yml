@@ -1,0 +1,51 @@
+# Builds the Astro site on every push and pull request, and publishes it to
+# GitHub Pages when main changes.
+#
+# Publishing only works once Settings > Pages > Source is set to "GitHub Actions".
+# Until then the deploy job fails harmlessly and the old site keeps serving from the
+# branch root. See UPDATING.md, "Going live".
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: List placeholders still to confirm
+        run: npm run check:placeholders || echo "::warning::Placeholders remain. Resolve them before launch."
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
