@@ -6,20 +6,22 @@
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, ui-serif, serif;
 
   /* Warm palette carried over from the current site: espresso browns for text,
-     rust orange (#b83b15, #973000) as the accent and burgundy (#8b1d1d) for depth. */
-  --color-ink-50: #faf6f3;
-  --color-ink-100: #f1e9e3;
-  --color-ink-200: #e0d2c7;
+     rust orange (#b83b15, #973000) as the accent and burgundy (#8b1d1d) for depth.
+     Light tones are sand and cream rather than white, so the step from the dark
+     sections to the light ones is gentle. */
+  --color-ink-50: #efe5d8;
+  --color-ink-100: #e4d6c5;
+  --color-ink-200: #d4c1ab;
   --color-ink-300: #c4ad9c;
-  --color-ink-500: #87705f;
+  --color-ink-500: #7a6352;
   --color-ink-600: #6b5547;
   --color-ink-700: #4e3c31;
   --color-ink-800: #3a2c24;
-  --color-ink-900: #2a1f19;
-  --color-ink-950: #1c1410;
+  --color-ink-900: #3a2a20;
+  --color-ink-950: #2a1d16;
 
-  --color-rust-50: #fdf3ee;
-  --color-rust-100: #fae2d5;
+  --color-rust-50: #f6e6d8;
+  --color-rust-100: #f1d6c1;
   --color-rust-200: #f4c2a8;
   --color-rust-300: #eb9a73;
   --color-rust-500: #b83b15;
@@ -30,7 +32,16 @@
   --color-wine-700: #6e1616;
   --color-wine-800: #521010;
 
-  --color-paper: #fdfaf7;
+  --color-paper: #f3eadf;
+
+  /* No pure white anywhere: "white" is a warm cream so cards and light text sit
+     comfortably next to the browns and rust instead of glaring. */
+  --color-white: #fbf6ee;
+
+  /* Shadows tinted brown instead of grey-black. */
+  --shadow-sm: 0 1px 2px 0 rgb(58 36 24 / 0.07), 0 1px 3px 0 rgb(58 36 24 / 0.06);
+  --shadow-md: 0 4px 10px -2px rgb(58 36 24 / 0.10), 0 2px 4px -2px rgb(58 36 24 / 0.06);
+  --shadow-lg: 0 14px 30px -8px rgb(58 36 24 / 0.18), 0 4px 8px -4px rgb(58 36 24 / 0.08);
 }
 
 @layer base {
@@ -82,7 +93,7 @@
 
 /* A value or sentence that still needs the client's answer. */
 @utility todo {
-  @apply rounded-sm bg-yellow-100 px-1 text-yellow-950 outline-1 outline-dashed outline-yellow-500;
+  @apply rounded-sm bg-[#f1dfb3] px-1 text-ink-900 outline-1 outline-dashed outline-[#b8892e];
   font-style: normal;
   &::before {
     content: 'To confirm: ';
@@ -90,5 +101,16 @@
   }
 }
 @utility todo-block {
-  @apply mt-3 rounded-lg border-2 border-dashed border-yellow-400 bg-yellow-50 p-4 text-sm text-yellow-950;
+  @apply mt-3 rounded-lg border-2 border-dashed border-[#c99a3e] bg-[#f5e7c6] p-4 text-sm text-ink-900;
+}
+
+/* Body text in the typography plugin follows the brown palette, not its default grey. */
+.prose {
+  --tw-prose-body: var(--color-ink-700);
+  --tw-prose-headings: var(--color-ink-900);
+  --tw-prose-bold: var(--color-ink-900);
+  --tw-prose-links: var(--color-rust-600);
+  --tw-prose-bullets: var(--color-rust-500);
+  --tw-prose-counters: var(--color-rust-600);
+  --tw-prose-hr: var(--color-ink-100);
 }

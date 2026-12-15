@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || path.startsWith(href);
 ---
 {DRAFT && (
-  <div class="bg-yellow-100 px-4 py-2 text-center text-sm text-yellow-950">
+  <div class="bg-[#efdcb0] px-4 py-2 text-center text-sm text-ink-900">
     Draft site for review. Notes marked <span class="todo">like this</span> are details we still need to confirm.
   </div>
 )}
