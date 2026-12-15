@@ -115,3 +115,49 @@
   --tw-prose-counters: var(--color-brand-600);
   --tw-prose-hr: var(--color-ink-100);
 }
+
+/* Radio buttons and checkboxes drawn in the brand colors, so browsers and dark
+   system themes don't show them as black boxes. */
+input[type='radio'],
+input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 1.5px solid var(--color-ink-300);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+input[type='radio'] { border-radius: 9999px; }
+input[type='checkbox'] { border-radius: 0.25rem; }
+input[type='radio']:hover,
+input[type='checkbox']:hover { border-color: var(--color-brand-500); }
+input[type='radio']::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--color-brand-500);
+  transform: scale(0);
+  transition: transform 0.12s;
+}
+input[type='radio']:checked { border-color: var(--color-brand-500); }
+input[type='radio']:checked::before { transform: scale(1); }
+input[type='checkbox']::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--color-white);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform 0.12s;
+}
+input[type='checkbox']:checked { background: var(--color-brand-500); border-color: var(--color-brand-500); }
+input[type='checkbox']:checked::before { transform: scale(1); }
+input[type='radio']:focus-visible,
+input[type='checkbox']:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 2px; }

@@ -80,7 +80,7 @@ const label = 'block font-semibold text-ink-900';
           <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
             {['Phone call', 'Text message', 'Email'].map((m, i) => (
               <label class="inline-flex items-center gap-2">
-                <input type="radio" name="preferred_contact" value={m} checked={i === 0} class="h-4 w-4 accent-brand-500" /> {m}
+                <input type="radio" name="preferred_contact" value={m} checked={i === 0} /> {m}
               </label>
             ))}
           </div>
@@ -107,7 +107,7 @@ const label = 'block font-semibold text-ink-900';
         </div>
 
         <label class="flex items-start gap-3 text-sm leading-relaxed text-ink-700">
-          <input type="checkbox" name="acknowledged" value="Yes" required class="mt-1 h-4 w-4 shrink-0 accent-brand-500" />
+          <input type="checkbox" name="acknowledged" value="Yes" required class="mt-0.5" />
           <span>I understand that sending this form does not make Olinsky Law Firm my attorney, and that I should not send confidential information until the firm agrees to represent me.</span>
         </label>
 
