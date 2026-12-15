@@ -38,7 +38,10 @@ const attorneySchema = {
       <Todo block note="Replace with a real headshot (local photo session or a good phone photo in natural light)." />
       <dl class="card mt-6 space-y-3 text-sm">
         {facts.map(([k, v]) => (
-          <div><dt class="font-semibold text-ink-500">{k}</dt><dd class="text-ink-900">{v}</dd></div>
+          <div>
+            <dt class="font-semibold text-ink-500">{k}</dt><dd class="text-ink-900">{v}</dd>
+            {k === 'In real estate law since' && <Todo note="Get the exact year to replace 'The 1990s'." />}
+          </div>
         ))}
       </dl>
     </div>
