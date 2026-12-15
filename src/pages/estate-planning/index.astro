@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbSchema } from '../../lib/guides';
+
+const cards = [
+  { title: 'Wills', text: 'Name who inherits, who is in charge and who will care for your children.', href: '/estate-planning/wills-and-trusts/' },
+  { title: 'Trusts', text: 'Avoid probate for certain assets or manage an inheritance for young or vulnerable family members.', href: '/estate-planning/wills-and-trusts/' },
+  { title: 'Health care proxy', text: 'Choose who makes medical decisions for you if you cannot, and record your wishes.', href: '/estate-planning/health-care-proxy-and-power-of-attorney/' },
+  { title: 'Power of attorney', text: 'Let someone you trust handle your finances and property if you are unable to.', href: '/estate-planning/health-care-proxy-and-power-of-attorney/' },
+  { title: 'Probate', text: 'Guidance for executors through Surrogate\'s Court when a loved one left a will.', href: '/estate-planning/probate-and-administration/' },
+  { title: 'Letters of Administration', text: 'When there is no will, we help a family member get appointed and settle the estate.', href: '/estate-planning/probate-and-administration/' },
+];
+---
+<Base
+  title="Wills, Trusts and Probate on Staten Island"
+  description="Wills, trusts, health care proxies, powers of attorney, probate and estate administration for Staten Island and New York families."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Estate Planning', path: '/estate-planning/' }])]}
+>
+  <PageHero
+    eyebrow="Estate planning"
+    title="Protect your family and settle estates with confidence"
+    lead="Simple, properly signed documents that say what you want, and patient guidance for families after a loss."
+  />
+
+  <section class="container-page mt-14">
+    <h2 class="text-3xl">What we handle</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {cards.map((c) => <ServiceCard {...c} />)}
+    </div>
+  </section>
+
+  <section class="container-page mt-20">
+    <div class="grid gap-8 rounded-2xl bg-gradient-to-br from-wine-700 to-ink-950 p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.16em] text-brand-300">Just bought a home?</p>
+        <h2 class="mt-2 text-3xl text-white">Your new home is a good reason to update your will</h2>
+        <p class="mt-3 max-w-2xl leading-relaxed text-ink-100">A home is often a family's largest asset. If you closed with us, we already know your property, which makes putting your plan in place quick and simple.</p>
+      </div>
+      <a href="/guides/new-home-new-will/" class="btn-accent">Read the guide</a>
+    </div>
+  </section>
+
+  <CtaBand topic="will" />
+</Base>

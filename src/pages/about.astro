@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../config/site';
+import { breadcrumbSchema } from '../lib/guides';
+
+const facts = [
+  ['Education', 'J.D., New York Law School, 2017'],
+  ['Admitted', 'New York and New Jersey'],
+  ['In real estate law since', 'The 1990s'],
+  ['Focus', 'Real estate transactions and estate planning'],
+  ['Office', 'Staten Island, New York'],
+];
+
+const attorneySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Attorney',
+  '@id': `${site.url}/about/#michele`,
+  name: 'Michele Olinsky',
+  honorificSuffix: 'Esq.',
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'New York Law School' },
+  worksFor: { '@id': `${site.url}/#firm` },
+  sameAs: [site.social.linkedin],
+};
+---
+<Base
+  title="About Michele Olinsky, Esq."
+  description="Michele Olinsky, Esq. has worked in New York real estate law since the 1990s. She is admitted in New York and New Jersey and leads Olinsky Law Firm, P.C. on Staten Island."
+  schema={[attorneySchema, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}
+>
+  <PageHero eyebrow="About the firm" title="Michele Olinsky, Esq." lead="Decades of real estate experience, and the personal attention of a small family-run practice." />
+
+  <section class="container-page mt-14 grid gap-12 lg:grid-cols-[20rem_minmax(0,1fr)]">
+    <div>
+      <div class="flex aspect-[4/5] w-full items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-wine-800 p-10" role="img" aria-label="Photo of Michele Olinsky coming soon"><img src="/images/brand/monogram-light.webp" alt="" width="189" height="160" class="w-full max-w-48 opacity-90" /></div>
+      <Todo block note="Replace with a real headshot (local photo session or a good phone photo in natural light)." />
+      <dl class="card mt-6 space-y-3 text-sm">
+        {facts.map(([k, v]) => (
+          <div>
+            <dt class="font-semibold text-ink-500">{k}</dt><dd class="text-ink-900">{v}</dd>
+            {k === 'In real estate law since' && <Todo note="Get the exact year to replace 'The 1990s'." />}
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-ink-900 prose-a:text-brand-600">
+      <p>
+        Michele Olinsky has spent her career in real estate law. She began in the 1990s working at law firms focused on
+        real estate, where she learned every part of a transaction from contract to closing and saw how much a client
+        benefits from an attorney who is prepared, responsive and easy to reach.
+      </p>
+      <p>
+        That experience led her back to school. Michele earned her law degree from New York Law School in 2017 and is
+        admitted to practice in both New York and New Jersey. Today she leads Olinsky Law Firm, P.C. on Staten Island.
+      </p>
+      <p>
+        Her practice covers residential and commercial transactions, including houses, cooperatives and condominiums, for
+        buyers, sellers and lenders. She also helps families plan ahead with wills, trusts, health care proxies and
+        powers of attorney, and guides them through probate and estate administration when a loved one passes.
+      </p>
+      <h2>How we work</h2>
+      <p>
+        Every client works directly with Michele. She knows that a real estate deal or an estate involves many people, so she
+        keeps clients, agents, lenders and other attorneys informed at each step. Clients appreciate that she is reachable
+        when they need her, including outside regular office hours by arrangement.
+      </p>
+      <Todo block note="Plan question 8: confirm how to describe after-hours availability." />
+      <h2>Our team</h2>
+      <Todo block note="Optional team section: names, roles and photos for Ashley and the third staff member, with their permission. Remove this heading if the firm prefers not to list staff." />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

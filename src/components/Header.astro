@@ -1,0 +1,60 @@
+---
+import { site, nav, telHref, DRAFT } from '../config/site';
+import Phone from '@lucide/astro/icons/phone';
+import Menu from '@lucide/astro/icons/menu';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+{DRAFT && (
+  <div class="bg-ink-50 px-4 py-2 text-center text-sm text-ink-900">
+    Draft site for review. Notes marked <span class="todo">like this</span> are details we still need to confirm.
+  </div>
+)}
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-ink-100 bg-paper/95 backdrop-blur">
+  <div class="container-page flex h-18 items-center justify-between gap-6 py-3">
+    <a href="/" class="group flex items-center gap-3" aria-label={`${site.name}, home`}>
+      <img src="/images/brand/monogram-dark.webp" alt="" width="189" height="160" class="h-11 w-auto sm:h-12" />
+      <span class="flex flex-col leading-tight">
+        <span class="whitespace-nowrap font-serif text-xl font-semibold text-ink-900 sm:text-2xl">Olinsky Law Firm</span>
+        <span class="hidden whitespace-nowrap text-xs uppercase tracking-[0.18em] text-ink-500 sm:block">Staten Island, New York</span>
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-6 whitespace-nowrap text-[0.95rem] font-medium">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['py-2 hover:text-brand-600', isActive(item.href) ? 'text-brand-600' : 'text-ink-700']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-4 lg:flex">
+      <a href={telHref(site.phone.tel)} class="hidden items-center gap-2 whitespace-nowrap font-semibold text-ink-900 hover:text-brand-600 xl:flex">
+        <Phone size={18} aria-hidden="true" /> {site.phone.display}
+      </a>
+      <a href="/contact/" class="btn-primary whitespace-nowrap py-2.5 text-sm">Request a consultation</a>
+    </div>
+
+    <details class="group relative lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center gap-2 rounded-md border border-ink-200 px-3 py-2 font-medium [&::-webkit-details-marker]:hidden">
+        <Menu size={20} aria-hidden="true" /> Menu
+      </summary>
+      <nav aria-label="Main" class="absolute right-0 mt-2 w-64 rounded-xl border border-ink-100 bg-white p-3 shadow-lg">
+        <ul class="flex flex-col">
+          {nav.map((item) => (
+            <li><a href={item.href} class="block rounded-md px-3 py-2.5 hover:bg-ink-50">{item.label}</a></li>
+          ))}
+          <li><a href="/contact/" class="block rounded-md px-3 py-2.5 font-semibold text-brand-700 hover:bg-ink-50">Request a consultation</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

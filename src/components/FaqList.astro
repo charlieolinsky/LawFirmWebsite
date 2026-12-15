@@ -1,0 +1,22 @@
+---
+/** Expandable questions and answers. Answers may contain simple HTML (links, todo notes). */
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+interface Props { faqs: { q: string; a: string }[]; heading?: string }
+const { faqs, heading = 'Frequently asked questions' } = Astro.props;
+---
+{faqs.length > 0 && (
+  <section aria-labelledby="faq-heading" class="mt-14">
+    <h2 id="faq-heading" class="text-3xl">{heading}</h2>
+    <div class="mt-6 divide-y divide-ink-100 rounded-xl border border-ink-100 bg-white">
+      {faqs.map((f) => (
+        <details class="group px-5 py-4 sm:px-6" open={f.a.includes('class="todo"') || undefined}>
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
+            <span>{f.q}</span>
+            <ChevronDown class="mt-1 shrink-0 text-brand-600 transition-transform group-open:rotate-180" size={20} aria-hidden="true" />
+          </summary>
+          <p class="mt-3 leading-relaxed text-ink-700" set:html={f.a} />
+        </details>
+      ))}
+    </div>
+  </section>
+)}

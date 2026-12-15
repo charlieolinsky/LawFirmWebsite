@@ -1,0 +1,13 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+interface Props { title: string; text: string; href: string; linkLabel?: string }
+const { title, text, href, linkLabel = 'Learn more' } = Astro.props;
+---
+<a href={href} class="card group flex flex-col transition hover:-translate-y-0.5 hover:border-ink-300 hover:shadow-md">
+  <slot name="icon" />
+  <h3 class="mt-3 text-xl">{title}</h3>
+  <p class="mt-2 flex-1 leading-relaxed text-ink-600">{text}</p>
+  <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+    {linkLabel} <ArrowRight size={16} class="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+  </span>
+</a>

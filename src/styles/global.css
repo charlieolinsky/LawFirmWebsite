@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, ui-serif, serif;
+
+  /* The firm's brand palette.
+     Browns: Creme Brulee #a78873, Mocha Latte #5e463a, Espresso Martini #372821,
+     Dark Chocolate. Burgundy #471f22 leads, with the logo's deeper red #71131a,
+     Champagne Gold #e7dac3 as the page color and Stone Beige #dcc8a8 for lines. */
+  --color-ink-50: #efe3cf;
+  --color-ink-100: #dcc8a8;
+  --color-ink-200: #cbb393;
+  --color-ink-300: #a78873;
+  --color-ink-500: #6b5244;
+  --color-ink-600: #5e463a;
+  --color-ink-700: #4a372d;
+  --color-ink-800: #372821;
+  --color-ink-900: #2b201b;
+  --color-ink-950: #1f1714;
+
+  --color-brand-50: #efe3cf;
+  --color-brand-100: #e7dac3;
+  --color-brand-200: #f1e9da;
+  --color-brand-300: #e7dac3;
+  --color-brand-400: #5e2a2e;
+  --color-brand-500: #471f22;
+  --color-brand-600: #71131a;
+  --color-brand-700: #5a1418;
+
+  --color-wine-600: #71131a;
+  --color-wine-700: #471f22;
+  --color-wine-800: #2f1416;
+
+  --color-paper: #e7dac3;
+
+  /* No pure white anywhere: "white" is a soft cream so cards and light text sit
+     comfortably next to the browns and burgundy instead of glaring. */
+  --color-white: #f3ecdf;
+
+  /* Shadows tinted brown instead of grey-black. */
+  --shadow-sm: 0 1px 2px 0 rgb(55 40 33 / 0.07), 0 1px 3px 0 rgb(55 40 33 / 0.06);
+  --shadow-md: 0 4px 10px -2px rgb(55 40 33 / 0.10), 0 2px 4px -2px rgb(55 40 33 / 0.06);
+  --shadow-lg: 0 14px 30px -8px rgb(55 40 33 / 0.18), 0 4px 8px -4px rgb(55 40 33 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink-800 antialiased;
+  }
+  h1, h2, h3, .font-display {
+    @apply font-serif text-ink-900;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* Custom utilities (Tailwind v4 needs @utility so they can be combined with @apply). */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-brand-500 text-white hover:bg-brand-400;
+}
+@utility btn-accent {
+  @apply btn bg-brand-300 text-ink-950 hover:bg-brand-200;
+}
+@utility btn-outline {
+  @apply btn border border-ink-300 bg-white text-ink-900 hover:border-ink-900;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/40 text-white hover:bg-white/10;
+}
+@utility eyebrow {
+  @apply text-sm font-semibold uppercase tracking-[0.14em] text-brand-600;
+}
+@utility card {
+  @apply rounded-xl border border-ink-100 bg-white p-6 shadow-sm;
+}
+
+/* A value or sentence that still needs the client's answer. */
+@utility todo {
+  @apply rounded-sm bg-[#efd9a6] px-1 text-ink-900 outline-1 outline-dashed outline-[#a07a2c];
+  font-style: normal;
+  &::before {
+    content: 'To confirm: ';
+    font-weight: 600;
+  }
+}
+@utility todo-block {
+  @apply mt-3 rounded-lg border-2 border-dashed border-[#a07a2c] bg-[#f1e2bd] p-4 text-sm text-ink-900;
+}
+
+/* Body text in the typography plugin follows the brown palette, not its default grey. */
+.prose {
+  --tw-prose-body: var(--color-ink-700);
+  --tw-prose-headings: var(--color-ink-900);
+  --tw-prose-bold: var(--color-ink-900);
+  --tw-prose-links: var(--color-brand-600);
+  --tw-prose-bullets: var(--color-brand-600);
+  --tw-prose-counters: var(--color-brand-600);
+  --tw-prose-hr: var(--color-ink-100);
+}
+
+/* Radio buttons and checkboxes drawn in the brand colors, so browsers and dark
+   system themes don't show them as black boxes. */
+input[type='radio'],
+input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 1.5px solid var(--color-ink-300);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+input[type='radio'] { border-radius: 9999px; }
+input[type='checkbox'] { border-radius: 0.25rem; }
+input[type='radio']:hover,
+input[type='checkbox']:hover { border-color: var(--color-brand-500); }
+input[type='radio']::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--color-brand-500);
+  transform: scale(0);
+  transition: transform 0.12s;
+}
+input[type='radio']:checked { border-color: var(--color-brand-500); }
+input[type='radio']:checked::before { transform: scale(1); }
+input[type='checkbox']::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--color-white);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform 0.12s;
+}
+input[type='checkbox']:checked { background: var(--color-brand-500); border-color: var(--color-brand-500); }
+input[type='checkbox']:checked::before { transform: scale(1); }
+input[type='radio']:focus-visible,
+input[type='checkbox']:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 2px; }

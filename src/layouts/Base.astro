@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyBar from '../components/StickyBar.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Extra JSON-LD objects for this page (FAQPage, Article, BreadcrumbList). */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Hide header, footer and sticky bar (used by the /card page). */
+  bare?: boolean;
+}
+
+const { title, description = site.description, schema = [], noindex = false, bare = false } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} | ${site.shortName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  '@id': `${site.url}/#firm`,
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  telephone: site.phone.tel,
+  email: site.email.address,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  openingHours: site.hours.schema,
+  areaServed: ['Staten Island', 'New York City', 'Long Island', 'Westchester County', 'New Jersey'],
+  knowsAbout: ['Real estate law', 'Residential closings', 'Cooperative apartments', 'Condominiums', 'Wills', 'Trusts', 'Probate', 'Estate administration'],
+  sameAs: Object.values(site.social),
+  employee: {
+    '@type': 'Attorney',
+    '@id': `${site.url}/about/#michele`,
+    name: 'Michele Olinsky',
+    jobTitle: 'Attorney',
+    alumniOf: 'New York Law School',
+    url: `${site.url}/about/`,
+  },
+};
+
+const ld = [business, ...schema];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#471f22" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+
+    {site.analytics.cloudflareToken && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analytics.cloudflareToken })}></script>
+    )}
+  </head>
+  <body class="min-h-screen">
+    {!bare && <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+    {!bare && <StickyBar />}
+  </body>
+</html>

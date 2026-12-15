@@ -1,0 +1,12 @@
+---
+/**
+ * Marks text that still needs the client's answer. Shows as a yellow note while
+ * DRAFT is on and disappears when DRAFT is false. Use `block` for a full-width note.
+ */
+import { DRAFT } from '../config/site';
+interface Props { note?: string; block?: boolean }
+const { note, block = false } = Astro.props;
+---
+{DRAFT && (block
+  ? <div class="todo-block" data-todo><strong>To confirm:</strong> {note}<slot /></div>
+  : <span class="todo text-sm" data-todo>{note}<slot /></span>)}
