@@ -2,7 +2,7 @@
 interface Props { eyebrow?: string; title: string; lead?: string }
 const { eyebrow, title, lead } = Astro.props;
 ---
-<section class="border-b border-ink-100 bg-gradient-to-b from-rust-50 to-paper">
+<section class="border-b border-ink-100 bg-gradient-to-b from-brand-50 to-paper">
   <div class="container-page py-14 sm:py-20">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl">{title}</h1>

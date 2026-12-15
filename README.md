@@ -27,7 +27,8 @@ npm run check:placeholders  # lists every "To confirm" note still in the site
 | `src/pages/` | Home, hub pages, About, FAQ, Contact, `/card`, `/review`, disclaimer and privacy. The file path is the URL. |
 | `src/components/` | Header, footer, mobile call/text bar, FAQ list, cards, closing timeline. |
 | `src/styles/global.css` | Colors, fonts and shared styles. |
-| `public/` | Files copied as is: images, favicon, robots.txt. |
+| `public/` | Files copied as is: images, logos, favicons, robots.txt. |
+| `brand-assets/` | Full-size transparent logo files (monogram and full logo, dark and light) made from the firm's sticker artwork. |
 | `.github/workflows/deploy.yml` | Builds every push and publishes `main` to GitHub Pages. |
 
 The old single-page site (`index.html`, `css/`, `fonts/`, `images/`, `js/`) is left in place so the live site keeps working until the switch described in UPDATING.md. Delete those files after launch.

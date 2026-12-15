@@ -11,7 +11,7 @@ import Clock from '@lucide/astro/icons/clock';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 
 const areas = [...new Set(helpTopics.map((t) => t.area))];
-const input = 'mt-1.5 block w-full rounded-md border border-ink-300 bg-white px-3.5 py-2.5 text-ink-900 shadow-sm focus:border-rust-500 focus:outline-none focus:ring-2 focus:ring-rust-200';
+const input = 'mt-1.5 block w-full rounded-md border border-ink-300 bg-white px-3.5 py-2.5 text-ink-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200';
 const label = 'block font-semibold text-ink-900';
 ---
 <Base title="Request a Consultation" description="Tell us about your real estate or estate planning matter and Olinsky Law Firm will call you back to set up a consultation.">
@@ -80,7 +80,7 @@ const label = 'block font-semibold text-ink-900';
           <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
             {['Phone call', 'Text message', 'Email'].map((m, i) => (
               <label class="inline-flex items-center gap-2">
-                <input type="radio" name="preferred_contact" value={m} checked={i === 0} class="h-4 w-4 accent-rust-500" /> {m}
+                <input type="radio" name="preferred_contact" value={m} checked={i === 0} class="h-4 w-4 accent-brand-500" /> {m}
               </label>
             ))}
           </div>
@@ -107,7 +107,7 @@ const label = 'block font-semibold text-ink-900';
         </div>
 
         <label class="flex items-start gap-3 text-sm leading-relaxed text-ink-700">
-          <input type="checkbox" name="acknowledged" value="Yes" required class="mt-1 h-4 w-4 shrink-0 accent-rust-500" />
+          <input type="checkbox" name="acknowledged" value="Yes" required class="mt-1 h-4 w-4 shrink-0 accent-brand-500" />
           <span>I understand that sending this form does not make Olinsky Law Firm my attorney, and that I should not send confidential information until the firm agrees to represent me.</span>
         </label>
 
@@ -119,16 +119,16 @@ const label = 'block font-semibold text-ink-900';
     <aside class="space-y-6">
       <div class="card space-y-4">
         <h2 class="text-xl">Prefer to call or text?</h2>
-        <a href={telHref(site.phone.tel)} class="flex items-start gap-3 hover:text-rust-600"><Phone size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{site.phone.display}</span></span></a>
-        <a href={smsHref(site.text.sms)} class="flex items-start gap-3 hover:text-rust-600"><MessageSquare size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Text</span><span class="font-semibold">{site.text.display}</span></span></a>
+        <a href={telHref(site.phone.tel)} class="flex items-start gap-3 hover:text-brand-600"><Phone size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{site.phone.display}</span></span></a>
+        <a href={smsHref(site.text.sms)} class="flex items-start gap-3 hover:text-brand-600"><MessageSquare size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Text</span><span class="font-semibold">{site.text.display}</span></span></a>
         <Todo note={site.text.todo} />
-        <a href={mailHref(site.email.address)} class="flex items-start gap-3 break-all hover:text-rust-600"><Mail size={20} class="mt-0.5 shrink-0 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Email</span><span class="font-semibold">{site.email.address}</span></span></a>
+        <a href={mailHref(site.email.address)} class="flex items-start gap-3 break-all hover:text-brand-600"><Mail size={20} class="mt-0.5 shrink-0 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Email</span><span class="font-semibold">{site.email.address}</span></span></a>
         <Todo note={site.email.todo} />
-        <a href={site.address.mapsUrl} class="flex items-start gap-3 hover:text-rust-600"><MapPin size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{fullAddress}</span></span></a>
-        <div class="flex items-start gap-3"><Clock size={20} class="mt-0.5 text-rust-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Hours</span><span class="font-semibold">{site.hours.display}</span><span class="block text-sm text-ink-600">{site.afterHours.display}</span></span></div>
+        <a href={site.address.mapsUrl} class="flex items-start gap-3 hover:text-brand-600"><MapPin size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{fullAddress}</span></span></a>
+        <div class="flex items-start gap-3"><Clock size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Hours</span><span class="font-semibold">{site.hours.display}</span><span class="block text-sm text-ink-600">{site.afterHours.display}</span></span></div>
         <Todo note={site.hours.todo} />
       </div>
-      <div class="rounded-xl border border-wine-600/30 bg-rust-50 p-5 text-sm leading-relaxed text-ink-800">
+      <div class="rounded-xl border border-wine-600/30 bg-brand-50 p-5 text-sm leading-relaxed text-ink-800">
         <p class="flex items-center gap-2 font-semibold text-wine-700"><ShieldCheck size={18} aria-hidden="true" /> Protect yourself from wire fraud</p>
         <p class="mt-2">We will never send or change wiring instructions by email. Before you wire money for a closing, call our office at a number you already know to confirm.</p>
       </div>

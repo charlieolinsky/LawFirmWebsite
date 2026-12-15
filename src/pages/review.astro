@@ -13,7 +13,7 @@ const url = site.googleReviewUrl;
 <Base title="Leave a Review" description="Share your experience with Olinsky Law Firm on Google." noindex>
   {url && <meta http-equiv="refresh" content={`0; url=${url}`} slot="head" />}
   <section class="container-page max-w-2xl py-24 text-center">
-    <div class="flex justify-center gap-1 text-rust-500" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Star size={28} fill="currentColor" />)}</div>
+    <div class="flex justify-center gap-1 text-brand-500" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Star size={28} fill="currentColor" />)}</div>
     <h1 class="mt-5 text-4xl sm:text-5xl">Thank you for trusting us</h1>
     <p class="mt-6 text-lg leading-relaxed text-ink-700">
       If we helped you, a short Google review helps other families find us. It only takes a minute.

@@ -19,9 +19,9 @@ const groups = (['real-estate', 'estate-planning'] as const).map((area) => ({
     <h2 class="text-3xl">In-depth guides</h2>
     <div class="mt-6 grid gap-6 md:grid-cols-3">
       {inDepth.map((g) => (
-        <a href={guideUrl(g)} class="card group transition hover:border-rust-300 hover:shadow-md">
+        <a href={guideUrl(g)} class="card group transition hover:border-ink-300 hover:shadow-md">
           <p class="eyebrow">{areaLabel[g.data.area]}</p>
-          <h3 class="mt-2 text-xl group-hover:text-rust-600">{g.data.cardTitle}</h3>
+          <h3 class="mt-2 text-xl group-hover:text-brand-600">{g.data.cardTitle}</h3>
           <p class="mt-2 leading-relaxed text-ink-600">{g.data.description}</p>
         </a>
       ))}
@@ -34,7 +34,7 @@ const groups = (['real-estate', 'estate-planning'] as const).map((area) => ({
       <ul class="mt-6 grid gap-4 md:grid-cols-2">
         {grp.items.map((g) => (
           <li>
-            <a href={guideUrl(g)} class="block rounded-xl border border-ink-100 bg-white p-5 hover:border-rust-300">
+            <a href={guideUrl(g)} class="block rounded-xl border border-ink-100 bg-white p-5 hover:border-ink-300">
               <span class="font-serif text-lg font-semibold text-ink-900">{g.data.title}</span>
               <span class="mt-1 block text-ink-600">{g.data.description}</span>
             </a>

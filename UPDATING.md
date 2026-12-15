@@ -18,7 +18,7 @@ Every edit can be made directly on GitHub (open the file, click the pencil, comm
 | Consultation form fields | `src/pages/contact.astro`; "What can we help with?" options are `helpTopics` in `site.ts` |
 | Tap card page | `src/pages/card.astro` (the vCard is built from `site.ts` automatically) |
 | Disclaimer and privacy note | `src/pages/disclaimer.astro`, `src/pages/privacy.astro` |
-| Colors | `src/styles/global.css` (`--color-rust-*`, `--color-wine-*`, `--color-ink-*`) |
+| Colors | `src/styles/global.css` (`--color-brand-*`, `--color-wine-*`, `--color-ink-*`. The palette comment there lists the firm's brand colors.) |
 
 ### Adding a new guide
 
