@@ -28,6 +28,7 @@ npm run check:placeholders  # lists every "To confirm" note still in the site
 | `src/components/` | Header, footer, mobile call/text bar, FAQ list, cards, closing timeline. |
 | `src/styles/global.css` | Colors, fonts and shared styles. |
 | `public/` | Files copied as is: images, logos, favicons, robots.txt. |
+| `BACKLOG.md` | Feature ideas for later. |
 | `brand-assets/` | Full-size transparent logo files (monogram and full logo, dark and light) made from the firm's sticker artwork. |
 | `.github/workflows/deploy.yml` | Builds every push and publishes `main` to GitHub Pages. |
 
