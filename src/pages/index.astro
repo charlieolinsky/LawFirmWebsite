@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Todo from '../components/Todo.astro';
-import { site, telHref } from '../config/site';
+import { site, telHref, showReviewLinks } from '../config/site';
 import { guideUrl, byOrder } from '../lib/guides';
 import Phone from '@lucide/astro/icons/phone';
 import House from '@lucide/astro/icons/house';
@@ -151,18 +151,20 @@ const quickPicks = [
     </div>
   </section>
 
-  <!-- Reviews -->
-  <section class="container-page mt-20">
-    <div class="flex flex-col items-start gap-4 rounded-2xl border border-ink-100 bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <div class="flex gap-1 text-brand-500" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Star size={20} fill="currentColor" />)}</div>
-        <h2 class="mt-3 text-2xl">Worked with us? We would be grateful for a review.</h2>
-        <p class="mt-1 text-ink-600">Reviews help other Staten Island families find the right attorney.</p>
-        <Todo block note="Optionally add 2 or 3 real client reviews here (with the clients' permission, and with the past-results disclaimer). Never invent or edit reviews." />
+  <!-- Reviews: hidden on the live site until the Google review link is set -->
+  {showReviewLinks() && (
+    <section class="container-page mt-20">
+      <div class="flex flex-col items-start gap-4 rounded-2xl border border-ink-100 bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="flex gap-1 text-brand-500" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Star size={20} fill="currentColor" />)}</div>
+          <h2 class="mt-3 text-2xl">Worked with us? We would be grateful for a review.</h2>
+          <p class="mt-1 text-ink-600">Reviews help other Staten Island families find the right attorney.</p>
+          <Todo block note="Optionally add 2 or 3 real client reviews here (with the clients' permission, and with the past-results disclaimer). Never invent or edit reviews." />
+        </div>
+        <a href="/review/" class="btn-outline shrink-0">Leave a Google review</a>
       </div>
-      <a href="/review/" class="btn-outline shrink-0">Leave a Google review</a>
-    </div>
-  </section>
+    </section>
+  )}
 
   <CtaBand />
 </Base>

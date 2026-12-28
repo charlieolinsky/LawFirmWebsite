@@ -16,7 +16,7 @@ Every edit can be made directly on GitHub (open the file, click the pencil, comm
 | Home page sections | `src/pages/index.astro` |
 | Real estate and estate planning overview cards | `src/pages/real-estate/index.astro`, `src/pages/estate-planning/index.astro` |
 | Consultation form fields | `src/pages/contact.astro`; "What can we help with?" options are `helpTopics` in `site.ts` |
-| Tap card page | `src/pages/card.astro` (the vCard is built from `site.ts` automatically) |
+| Tap card page | `src/pages/card.astro` (website, Instagram and Facebook links first, then contact buttons; links and the vCard come from `site.ts`) |
 | Disclaimer and privacy note | `src/pages/disclaimer.astro`, `src/pages/privacy.astro` |
 | Colors | `src/styles/global.css` (`--color-brand-*`, `--color-wine-*`, `--color-ink-*`. The palette comment there lists the firm's brand colors.) |
 
@@ -32,11 +32,14 @@ It appears automatically on the hub page, the Guides page and in the sitemap.
 
 ## Placeholders
 
-Anything still waiting on the client shows as a yellow **To confirm** note while `DRAFT = true` in `site.ts`. `npm run check:placeholders` lists them all with file and line. Before launch:
+Anything still waiting on the client shows as a yellow **To confirm** note while `DRAFT = true` in `site.ts`. `npm run check:placeholders` lists them all with file and line.
 
-1. Resolve every item the script lists.
-2. Set `DRAFT = false` in `src/config/site.ts`, which removes the draft banner.
-3. Run the script again; it should report 0.
+Two things must be done before the site can go live. The deploy stops with a clear message if either is missing (`npm run check:launch` runs the same check):
+
+1. The Web3Forms key is set (see "The form" below).
+2. `DRAFT = false` in `src/config/site.ts`, which removes the draft banner and every yellow note.
+
+The rest can be answered before or after launch. Until then the live site shows safe wording instead of a gap: fee questions say the fee is explained before anyone hires the firm, and the team section and Google review links stay hidden. A practice page can carry a note for the client in its `confirm:` line; delete the line once it's settled.
 
 ## The form
 
@@ -50,17 +53,19 @@ After sending, visitors land on `/thanks/`.
 
 ## Tap cards and the review link
 
-- Program the NFC cards (and any QR code) with `https://olinskylawfirm.com/card/`.
+- Program the NFC cards (and any QR code) with `https://olinskylawfirm.com/card/`. It only opens once the new site is live. The page is left out of the menu, the sitemap and search results.
+- The card only stores that address, so links on the page can change later without reprogramming cards.
 - Use `https://olinskylawfirm.com/review/` on the closing-table card and in the closing email. Once `googleReviewUrl` is set it forwards straight to Google's review box, so the printed link never needs to change.
 
 ## Going live
 
-The live site is still the old `index.html`, served from the root of `main`. Merging this branch alone does not change what visitors see. To switch:
+The live site is still the old `index.html`, served from the root of `main`. To switch:
 
-1. Merge the pull request into `main`.
-2. In the repository, go to **Settings > Pages > Build and deployment** and change **Source** to **GitHub Actions**. Leave the custom domain (`olinskylawfirm.com`) as it is.
-3. Re-run the latest **Build and deploy** workflow (Actions tab), or push any commit.
-4. Check https://olinskylawfirm.com, the form and `/card/`.
+1. On `dev`, add the client's answers, the Web3Forms key and `DRAFT = false`.
+2. Merge the `dev` pull request into `main`. The old site keeps showing, and the **Build and deploy** run may show a failed deploy step at this point. That's expected.
+3. In the repository, go to **Settings > Pages > Build and deployment** and change **Source** to **GitHub Actions**. Check that the custom domain on the same page still says `olinskylawfirm.com` (GitHub ignores the `CNAME` file from here on) and that **Enforce HTTPS** is ticked.
+4. In the **Actions** tab, open the latest **Build and deploy** run on `main` and choose **Re-run all jobs**.
+5. Check https://olinskylawfirm.com and `/card/` on a phone, and send a test request through the form. Look in the junk folder if it doesn't arrive.
 
 **To roll back:** set the Pages source back to **Deploy from a branch** (`main`, root). The old site files are still there.
 

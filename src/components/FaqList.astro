@@ -1,8 +1,10 @@
 ---
 /** Expandable questions and answers. Answers may contain simple HTML (links, todo notes). */
+import { shownFaqs } from '../lib/guides';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 interface Props { faqs: { q: string; a: string }[]; heading?: string }
-const { faqs, heading = 'Frequently asked questions' } = Astro.props;
+const { heading = 'Frequently asked questions' } = Astro.props;
+const faqs = shownFaqs(Astro.props.faqs);
 ---
 {faqs.length > 0 && (
   <section aria-labelledby="faq-heading" class="mt-14">

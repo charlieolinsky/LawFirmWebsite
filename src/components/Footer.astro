@@ -1,5 +1,5 @@
 ---
-import { site, nav, telHref, mailHref, fullAddress } from '../config/site';
+import { site, nav, telHref, mailHref, fullAddress, showReviewLinks } from '../config/site';
 const year = new Date().getFullYear();
 ---
 <footer class="mt-24 bg-ink-800 pb-24 text-ink-100 lg:pb-0">
@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
       <ul class="mt-4 grid grid-cols-2 gap-2 text-sm">
         {nav.map((item) => <li><a class="hover:text-white hover:underline" href={item.href}>{item.label}</a></li>)}
         <li><a class="hover:text-white hover:underline" href="/contact/">Contact</a></li>
-        <li><a class="hover:text-white hover:underline" href="/review/">Leave a review</a></li>
+        {showReviewLinks() && <li><a class="hover:text-white hover:underline" href="/review/">Leave a review</a></li>}
         <li><a class="hover:text-white hover:underline" href="/disclaimer/">Disclaimer</a></li>
         <li><a class="hover:text-white hover:underline" href="/privacy/">Privacy</a></li>
       </ul>

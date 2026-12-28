@@ -16,7 +16,7 @@ faqs:
   - q: How long does it take?
     a: It depends on the estate, whether family members agree, and the court's schedule. A straightforward estate can move steadily, but it is rarely quick. We give you a realistic timeline once we know the details.
   - q: What do you charge to handle an estate?
-    a: <span class="todo">How estate fees are quoted, for example flat fee or hourly (plan question 8)</span>
+    a: It depends on the matter. Tell us what you need, and we will explain our fee before you decide whether to hire us. <span class="todo">How estate fees are quoted, for example flat fee or hourly (plan question 8)</span>
 ---
 
 Losing a family member is hard enough without having to learn the court system at the same time. We guide executors and families through New York's Surrogate's Court and handle the legal work, so you can focus on your family.

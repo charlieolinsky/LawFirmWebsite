@@ -33,7 +33,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: List placeholders still to confirm
-        run: npm run check:placeholders || echo "::warning::Placeholders remain. Resolve them before launch."
+        run: npm run check:placeholders || echo "::warning::Placeholders remain. Resolve or accept them before launch."
+      - name: Check the site is ready to publish
+        if: github.ref == 'refs/heads/main'
+        run: npm run check:launch
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

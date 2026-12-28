@@ -7,6 +7,7 @@ const root = new URL('..', import.meta.url).pathname;
 const patterns = [
   { re: /<span class="todo">/, label: 'todo note' },
   { re: /\btodo\(['`]/, label: 'todo note' },
+  { re: /^confirm: /, label: 'todo note' },
   { re: /<Todo\b/, label: 'Todo component' },
   { re: /^\s*(todo|googleReviewTodo):/, label: 'site.ts value to confirm' },
   { re: /YOUR-WEB3FORMS-ACCESS-KEY/, label: 'Web3Forms key' },

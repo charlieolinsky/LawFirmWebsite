@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Todo from '../components/Todo.astro';
-import { site } from '../config/site';
+import { site, DRAFT } from '../config/site';
 import { breadcrumbSchema } from '../lib/guides';
 
 const facts = [
@@ -34,7 +34,7 @@ const attorneySchema = {
 
   <section class="container-page mt-14 grid gap-12 lg:grid-cols-[20rem_minmax(0,1fr)]">
     <div>
-      <div class="flex aspect-[4/5] w-full items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-wine-800 p-10" role="img" aria-label="Photo of Michele Olinsky coming soon"><img src="/images/brand/monogram-light.webp" alt="" width="189" height="160" class="w-full max-w-48 opacity-90" /></div>
+      <div class="flex aspect-[4/5] w-full items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-wine-800 p-10" ><img src="/images/brand/monogram-light.webp" alt="" width="189" height="160" class="w-full max-w-48 opacity-90" /></div>
       <Todo block note="Replace with a real headshot (local photo session or a good phone photo in natural light)." />
       <dl class="card mt-6 space-y-3 text-sm">
         {facts.map(([k, v]) => (
@@ -68,8 +68,8 @@ const attorneySchema = {
         when they need her, including outside regular office hours by arrangement.
       </p>
       <Todo block note="Plan question 8: confirm how to describe after-hours availability." />
-      <h2>Our team</h2>
-      <Todo block note="Optional team section: names, roles and photos for Ashley and the third staff member, with their permission. Remove this heading if the firm prefers not to list staff." />
+      {DRAFT && <h2>Our team</h2>}
+      <Todo block note="Optional team section: names, roles and photos for Ashley and the third staff member, with their permission. The heading stays off the live site until this is filled in." />
     </div>
   </section>
 

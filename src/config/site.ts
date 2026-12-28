@@ -128,5 +128,8 @@ export const helpTopics = [
   { key: 'other', label: 'Something else', area: 'Other' },
 ] as const;
 
+/** Review links show on the draft, and on the live site once the Google review link is set. */
+export const showReviewLinks = () => DRAFT || Boolean(site.googleReviewUrl);
+
 /** While true, every page shows a "draft" banner and yellow "To confirm" notes. Set to false at launch. */
 export const DRAFT = true;
