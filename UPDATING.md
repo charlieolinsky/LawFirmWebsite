@@ -16,7 +16,7 @@ Every edit can be made directly on GitHub (open the file, click the pencil, comm
 | Home page sections | `src/pages/index.astro` |
 | Real estate and estate planning overview cards | `src/pages/real-estate/index.astro`, `src/pages/estate-planning/index.astro` |
 | Consultation form fields | `src/pages/contact.astro`; "What can we help with?" options are `helpTopics` in `site.ts` |
-| Tap card page | `src/pages/card.astro` (the vCard is built from `site.ts` automatically) |
+| Tap card page | `src/pages/card.astro` (website, Instagram and Facebook links first, then contact buttons; links and the vCard come from `site.ts`) |
 | Disclaimer and privacy note | `src/pages/disclaimer.astro`, `src/pages/privacy.astro` |
 | Colors | `src/styles/global.css` (`--color-brand-*`, `--color-wine-*`, `--color-ink-*`. The palette comment there lists the firm's brand colors.) |
 
@@ -50,7 +50,8 @@ After sending, visitors land on `/thanks/`.
 
 ## Tap cards and the review link
 
-- Program the NFC cards (and any QR code) with `https://olinskylawfirm.com/card/`.
+- Program the NFC cards (and any QR code) with `https://olinskylawfirm.com/card/`. It only opens once the new site is live. The page is left out of the menu, the sitemap and search results.
+- The card only stores that address, so links on the page can change later without reprogramming cards.
 - Use `https://olinskylawfirm.com/review/` on the closing-table card and in the closing email. Once `googleReviewUrl` is set it forwards straight to Google's review box, so the printed link never needs to change.
 
 ## Going live

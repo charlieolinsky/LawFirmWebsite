@@ -1,10 +1,13 @@
 ---
 /**
  * Landing page for the firm's NFC tap cards and QR codes: point the cards at
- * https://olinskylawfirm.com/card/ . One screen, big buttons, no menus.
+ * https://olinskylawfirm.com/card/ . The website and social links come first, then
+ * quick contact buttons. Nothing on the site links here, and search engines and the
+ * sitemap skip it.
  */
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { site, telHref, smsHref, mailHref } from '../config/site';
 import Phone from '@lucide/astro/icons/phone';
 import MessageSquare from '@lucide/astro/icons/message-square';
@@ -12,33 +15,46 @@ import Mail from '@lucide/astro/icons/mail';
 import UserPlus from '@lucide/astro/icons/user-plus';
 import Star from '@lucide/astro/icons/star';
 import CalendarCheck from '@lucide/astro/icons/calendar-check';
-import House from '@lucide/astro/icons/house';
+import Globe from '@lucide/astro/icons/globe';
 
 const reviewHref = site.googleReviewUrl || '/review/';
-const btn = 'flex items-center gap-4 rounded-xl px-5 py-4 text-lg font-semibold shadow-sm transition';
+const btn = 'flex items-center gap-4 rounded-xl px-5 py-3.5 text-lg font-semibold leading-tight shadow-sm transition';
+const light = `${btn} bg-white text-ink-950 hover:bg-ink-100`;
+const outline = 'flex items-center justify-center gap-3 rounded-xl border border-white/25 px-5 py-3 font-semibold transition hover:bg-white/10';
+const tile = 'flex flex-col items-center gap-1.5 rounded-xl border border-white/25 px-1 py-3 text-sm font-semibold transition hover:bg-white/10';
 ---
-<Base title="Contact Card" description={`Call, text, email or save the contact details for ${site.name}.`} noindex bare>
-  <div class="min-h-screen bg-gradient-to-b from-wine-700 via-ink-800 to-ink-900 px-5 py-10 text-white">
+<Base title="Contact Card" description={`Website, social media and contact details for ${site.name}.`} noindex bare>
+  <div class="min-h-screen bg-gradient-to-b from-wine-700 via-ink-800 to-ink-900 px-5 py-8 text-white">
     <div class="mx-auto max-w-md">
       <div class="text-center">
-        <img src="/images/brand/lockup-light.webp" alt="" width="440" height="432" class="mx-auto h-auto w-52" />
-        <h1 class="mt-5 text-3xl text-white">{site.attorney.name}</h1>
+        <img src="/images/brand/lockup-light.webp" alt="" width="440" height="432" class="mx-auto h-auto w-40" />
+        <h1 class="mt-4 text-3xl text-white">{site.attorney.name}</h1>
         <p class="mt-1 text-brand-200">Olinsky Law Firm, P.C.</p>
-        <p class="mt-1 text-sm text-ink-300">Real estate and estate planning, Staten Island</p>
+        <p class="mt-1 text-balance text-sm text-ink-200">Real estate and estate planning, Staten Island</p>
       </div>
 
-      <nav aria-label="Contact options" class="mt-8 space-y-3">
-        <a href={telHref(site.phone.tel)} class={`${btn} bg-brand-600 hover:bg-brand-700`}><Phone aria-hidden="true" /> Call the office</a>
-        <a href={smsHref(site.text.sms)} class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><MessageSquare class="text-brand-600" aria-hidden="true" /> Send a text</a>
-        <a href={mailHref(site.email.address)} class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><Mail class="text-brand-600" aria-hidden="true" /> Email</a>
-        <a href="/olinsky-law-firm.vcf" download="Olinsky-Law-Firm.vcf" class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><UserPlus class="text-brand-600" aria-hidden="true" /> Save contact</a>
-        <a href="/contact/" class={`${btn} bg-white text-ink-950 hover:bg-ink-100`}><CalendarCheck class="text-brand-600" aria-hidden="true" /> Request a consultation</a>
-        <a href={reviewHref} class={`${btn} border border-white/25 hover:bg-white/10`}><Star class="text-brand-300" aria-hidden="true" /> Leave us a Google review</a>
-        <a href="/" class={`${btn} border border-white/25 hover:bg-white/10`}><House class="text-brand-300" aria-hidden="true" /> Visit our website</a>
+      <nav aria-label="Website and social media" class="mt-6 space-y-3">
+        <a href="/" class={`${btn} bg-brand-600 hover:bg-brand-700`}>
+          <Globe class="shrink-0" aria-hidden="true" />
+          <span>Visit our website<span class="mt-0.5 block text-sm font-normal text-brand-200">olinskylawfirm.com</span></span>
+        </a>
+        <a href={site.social.instagram} rel="noopener" class={light}><SocialIcon name="instagram" class="shrink-0 text-brand-600" /> Follow on Instagram</a>
+        <a href={site.social.facebook} rel="noopener" class={light}><SocialIcon name="facebook" class="shrink-0 text-brand-600" /> Follow on Facebook</a>
+      </nav>
+
+      <nav aria-label="Contact options" class="mt-5 space-y-3">
+        <div class="grid grid-cols-4 gap-2">
+          <a href={telHref(site.phone.tel)} class={tile}><Phone class="text-brand-300" aria-hidden="true" /> Call</a>
+          <a href={smsHref(site.text.sms)} class={tile}><MessageSquare class="text-brand-300" aria-hidden="true" /> Text</a>
+          <a href={mailHref(site.email.address)} class={tile}><Mail class="text-brand-300" aria-hidden="true" /> Email</a>
+          <a href="/olinsky-law-firm.vcf" download="Olinsky-Law-Firm.vcf" aria-label="Save contact" class={tile}><UserPlus class="text-brand-300" aria-hidden="true" /> Save</a>
+        </div>
+        <a href="/contact/" class={outline}><CalendarCheck class="text-brand-300" aria-hidden="true" /> Request a consultation</a>
+        <a href={reviewHref} class={outline}><Star class="text-brand-300" aria-hidden="true" /> Leave us a Google review</a>
       </nav>
 
       <div class="mt-6 text-ink-950"><Todo block note={site.text.todo} /></div>
-      <p class="mt-8 text-center text-xs text-ink-300">Attorney Advertising</p>
+      <p class="mt-8 text-center text-xs text-ink-200">Attorney Advertising</p>
     </div>
   </div>
 </Base>
