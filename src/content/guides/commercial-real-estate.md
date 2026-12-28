@@ -6,6 +6,7 @@ area: real-estate
 kind: practice
 order: 5
 topic: commercial
+confirm: "Confirm the commercial work the firm takes on (for example: mixed-use buildings, small apartment buildings, retail and office, commercial leases) and adjust this page."
 faqs:
   - q: How is a commercial purchase different from buying a home?
     a: Commercial deals have fewer standard protections, so more must be negotiated. Due diligence is broader, including leases, environmental and zoning questions, and the financing terms are often more involved.
@@ -16,8 +17,6 @@ faqs:
 ---
 
 Commercial and investment transactions involve more moving parts and fewer standard forms than a home sale. We represent buyers, sellers and lenders in purchases and sales of commercial, mixed-use and investment property.
-
-<span class="todo">Confirm the commercial work the firm takes on (for example: mixed-use buildings, small apartment buildings, retail and office, commercial leases) and adjust this page.</span>
 
 ## How we help
 

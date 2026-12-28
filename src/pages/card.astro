@@ -8,7 +8,7 @@
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { site, telHref, smsHref, mailHref } from '../config/site';
+import { site, telHref, smsHref, mailHref, showReviewLinks } from '../config/site';
 import Phone from '@lucide/astro/icons/phone';
 import MessageSquare from '@lucide/astro/icons/message-square';
 import Mail from '@lucide/astro/icons/mail';
@@ -50,7 +50,7 @@ const tile = 'flex flex-col items-center gap-1.5 rounded-xl border border-white/
           <a href="/olinsky-law-firm.vcf" download="Olinsky-Law-Firm.vcf" aria-label="Save contact" class={tile}><UserPlus class="text-brand-300" aria-hidden="true" /> Save</a>
         </div>
         <a href="/contact/" class={outline}><CalendarCheck class="text-brand-300" aria-hidden="true" /> Request a consultation</a>
-        <a href={reviewHref} class={outline}><Star class="text-brand-300" aria-hidden="true" /> Leave us a Google review</a>
+        {showReviewLinks() && <a href={reviewHref} class={outline}><Star class="text-brand-300" aria-hidden="true" /> Leave us a Google review</a>}
       </nav>
 
       <div class="mt-6 text-ink-950"><Todo block note={site.text.todo} /></div>

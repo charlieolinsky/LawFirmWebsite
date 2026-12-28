@@ -6,6 +6,7 @@ area: real-estate
 kind: practice
 order: 4
 topic: short-sale
+confirm: Confirm whether the firm represents homeowners facing foreclosure, lenders, buyers of foreclosed properties, or all three, and adjust this page to match.
 faqs:
   - q: What is a short sale?
     a: A short sale is a sale for less than what is owed on the mortgage, with the lender's approval. The lender agrees to accept the sale proceeds and release its mortgage so the sale can close.
@@ -18,8 +19,6 @@ faqs:
 ---
 
 When a mortgage is in trouble, a property sale gets more complicated. A lender, and sometimes a court, has a say in how and when the property is sold. We help clients understand the options and get these transactions to closing.
-
-<span class="todo">Confirm whether the firm represents homeowners facing foreclosure, lenders, buyers of foreclosed properties, or all three, and adjust this page to match.</span>
 
 ## Short sales
 

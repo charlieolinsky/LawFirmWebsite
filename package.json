@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:placeholders": "node scripts/list-placeholders.mjs"
+    "check:placeholders": "node scripts/list-placeholders.mjs",
+    "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

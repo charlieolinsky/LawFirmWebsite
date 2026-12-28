@@ -62,6 +62,7 @@ if (d.signed) {
       <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-ink-900 prose-a:text-brand-600 prose-strong:text-ink-900 prose-li:marker:text-brand-500">
         <Content />
       </div>
+      {d.confirm && <Todo block note={d.confirm} />}
       <FaqList faqs={d.faqs} />
     </article>
 

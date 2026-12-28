@@ -24,6 +24,8 @@ const guides = defineCollection({
     topic: z.string().default('other'),
     /** Show "By Michele Olinsky, Esq." (in-depth guides). */
     signed: z.boolean().default(false),
+    /** Something the client still has to confirm about this page. Shows only while DRAFT is on. */
+    confirm: z.string().optional(),
     faqs: z
       .array(z.object({ q: z.string(), a: z.string() }))
       .default([]),
