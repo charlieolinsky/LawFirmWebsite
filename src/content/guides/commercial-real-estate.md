@@ -16,7 +16,7 @@ faqs:
     a: Yes. Existing leases and tenant estoppel certificates tell you what rent you are actually buying and what obligations come with the building, so they are a key part of due diligence.
 ---
 
-Commercial and investment transactions involve more moving parts and fewer standard forms than a home sale. We represent buyers, sellers and lenders in purchases and sales of commercial, mixed-use and investment property.
+Commercial and investment transactions involve more moving parts and fewer standard forms than a home sale. We represent buyers and sellers in purchases and sales of commercial, mixed-use and investment property in New York and New Jersey, and landlords and tenants in commercial leases.
 
 ## How we help
 

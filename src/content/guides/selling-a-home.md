@@ -16,7 +16,7 @@ faqs:
   - q: What will I owe at closing?
     a: Typical seller costs include the payoff of any mortgage, the real estate broker's commission, transfer taxes and our fee. We prepare an estimate early so you know your expected proceeds before you sign a contract.
   - q: How much does it cost to hire you for a sale?
-    a: It depends on the matter. Tell us what you need, and we will explain our fee before you decide whether to hire us. <span class="todo">Fee for a standard residential sale, and whether it is a flat fee (plan question 8)</span>
+    a: Most of our work is handled for a flat fee, so you know the cost up front. Landlord-tenant matters are the exception and are billed hourly. We explain the fee for your matter before you decide whether to hire us.
 ---
 
 When you sell, your attorney sets the terms of the deal. In New York the seller's attorney drafts the contract, so a well-prepared sale starts with us, and the earlier we are involved the fewer surprises there are along the way.

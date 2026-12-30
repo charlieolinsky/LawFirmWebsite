@@ -121,12 +121,9 @@ const label = 'block font-semibold text-ink-900';
         <h2 class="text-xl">Prefer to call or text?</h2>
         <a href={telHref(site.phone.tel)} class="flex items-start gap-3 hover:text-brand-600"><Phone size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{site.phone.display}</span></span></a>
         <a href={smsHref(site.text.sms)} class="flex items-start gap-3 hover:text-brand-600"><MessageSquare size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Text</span><span class="font-semibold">{site.text.display}</span></span></a>
-        <Todo note={site.text.todo} />
         <a href={mailHref(site.email.address)} class="flex items-start gap-3 break-all hover:text-brand-600"><Mail size={20} class="mt-0.5 shrink-0 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Email</span><span class="font-semibold">{site.email.address}</span></span></a>
-        <Todo note={site.email.todo} />
         <a href={site.address.mapsUrl} class="flex items-start gap-3 hover:text-brand-600"><MapPin size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Office</span><span class="font-semibold">{fullAddress}</span></span></a>
         <div class="flex items-start gap-3"><Clock size={20} class="mt-0.5 text-brand-500" aria-hidden="true" /><span><span class="block text-sm text-ink-500">Hours</span><span class="font-semibold">{site.hours.display}</span><span class="block text-sm text-ink-600">{site.afterHours.display}</span></span></div>
-        <Todo note={site.hours.todo} />
       </div>
       <div class="rounded-xl border border-wine-600/30 bg-brand-50 p-5 text-sm leading-relaxed text-ink-800">
         <p class="flex items-center gap-2 font-semibold text-wine-700"><ShieldCheck size={18} aria-hidden="true" /> Protect yourself from wire fraud</p>

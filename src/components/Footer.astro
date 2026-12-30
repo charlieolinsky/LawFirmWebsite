@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
       <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-brand-300">Contact</h2>
       <ul class="mt-4 space-y-2 text-sm">
         <li>Office: <a class="text-white hover:underline" href={telHref(site.phone.tel)}>{site.phone.display}</a></li>
-        <li>Cell: <a class="text-white hover:underline" href={telHref(site.cell.tel)}>{site.cell.display}</a></li>
+        <li>{site.cell.label}: <a class="text-white hover:underline" href={telHref(site.cell.tel)}>{site.cell.display}</a></li>
         <li><a class="text-white hover:underline" href={mailHref(site.email.address)}>{site.email.address}</a></li>
         <li><a class="hover:underline" href={site.address.mapsUrl}>{fullAddress}</a></li>
         <li>{site.hours.display}</li>

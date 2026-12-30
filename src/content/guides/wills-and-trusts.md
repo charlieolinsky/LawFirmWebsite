@@ -16,7 +16,7 @@ faqs:
   - q: How often should I update my will?
     a: Review it after any major change, such as a marriage, divorce, birth, death in the family, a move, or buying or selling a home. Otherwise, looking at it every few years is a good habit.
   - q: What does a will cost?
-    a: It depends on the matter. Tell us what you need, and we will explain our fee before you decide whether to hire us. <span class="todo">Fee for a simple will, a couple's wills, and a will package with health care proxy and power of attorney (plan question 8)</span>
+    a: Most of our work is handled for a flat fee, so you know the cost up front. Landlord-tenant matters are the exception and are billed hourly. We explain the fee for your matter before you decide whether to hire us.
 ---
 
 A will is one of the simplest and most important documents an adult can sign. It says who receives your property, who will carry out your wishes, and who should raise your children if you cannot. We prepare wills and trusts in plain language and supervise the signing so they hold up when your family needs them.

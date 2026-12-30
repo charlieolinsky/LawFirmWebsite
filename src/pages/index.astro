@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Todo from '../components/Todo.astro';
-import { site, telHref, showReviewLinks } from '../config/site';
+import { site, telHref, showReviewLinks, otherServices } from '../config/site';
 import { guideUrl, byOrder } from '../lib/guides';
 import Phone from '@lucide/astro/icons/phone';
 import House from '@lucide/astro/icons/house';
@@ -43,8 +43,8 @@ const quickPicks = [
         <p class="text-sm font-semibold uppercase tracking-[0.16em] text-brand-300">Staten Island real estate and estate planning attorney</p>
         <h1 class="mt-4 text-4xl leading-tight text-white sm:text-6xl">Your closing and your family's plans, handled personally.</h1>
         <p class="mt-6 text-lg leading-relaxed text-ink-100">
-          Olinsky Law Firm represents buyers, sellers and lenders in New York real estate transactions and helps families
-          prepare wills and settle estates. You work directly with {site.attorney.name}, admitted in New York and New Jersey.
+          Olinsky Law Firm represents buyers and sellers in New York and New Jersey real estate transactions and helps
+          families prepare wills and trusts and settle estates. You work directly with {site.attorney.name}, admitted in New York and New Jersey.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="/contact/" class="btn-accent">Request a consultation</a>
@@ -74,10 +74,10 @@ const quickPicks = [
   <!-- Facts strip -->
   <section class="container-page mt-16">
     <dl class="grid gap-6 rounded-2xl bg-brand-500 px-6 py-8 text-white sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
-      <div><dt class="text-sm text-ink-100">Working in real estate law</dt><dd class="mt-1 font-serif text-2xl">Since the 1990s</dd><Todo note="Get the exact year Michele started in real estate law." /></div>
+      <div><dt class="text-sm text-ink-100">Working in real estate law</dt><dd class="mt-1 font-serif text-2xl">Since 1994</dd></div>
       <div><dt class="text-sm text-ink-100">Admitted to practice in</dt><dd class="mt-1 font-serif text-2xl">New York and New Jersey</dd></div>
       <div><dt class="text-sm text-ink-100">Transactions</dt><dd class="mt-1 font-serif text-2xl">Houses, co-ops, condos, commercial</dd></div>
-      <div><dt class="text-sm text-ink-100">Available</dt><dd class="mt-1 font-serif text-2xl">Evenings and weekends</dd><Todo note="Plan question 8: OK to promise this?" /></div>
+      <div><dt class="text-sm text-ink-100">Appointments</dt><dd class="mt-1 font-serif text-2xl">Arranged around your schedule</dd></div>
     </dl>
   </section>
 
@@ -85,7 +85,7 @@ const quickPicks = [
   <section class="container-page mt-20 grid gap-8 lg:grid-cols-2">
     <div class="card p-8">
       <p class="eyebrow">Real estate</p>
-      <h2 class="mt-2 text-3xl">Buying, selling and financing property</h2>
+      <h2 class="mt-2 text-3xl">Buying, selling and leasing property</h2>
       <p class="mt-3 leading-relaxed text-ink-600">
         From the accepted offer to the closing table, we protect your interests, keep your agent and lender informed,
         and make sure nothing is left to chance.
@@ -93,6 +93,9 @@ const quickPicks = [
       <ul class="mt-5 space-y-2">
         {realEstate.map((g) => (
           <li><a href={guideUrl(g)} class="flex items-center gap-2 font-medium text-ink-800 hover:text-brand-600"><Check size={18} class="text-brand-500" aria-hidden="true" /> {g.data.cardTitle}</a></li>
+        ))}
+        {otherServices.map((s) => (
+          <li><a href={`/contact/?topic=${s.topic}`} class="flex items-center gap-2 font-medium text-ink-800 hover:text-brand-600"><Check size={18} class="text-brand-500" aria-hidden="true" /> {s.title}</a></li>
         ))}
       </ul>
       <a href="/real-estate/" class="btn-outline mt-6">Real estate services <ArrowRight size={16} aria-hidden="true" /></a>

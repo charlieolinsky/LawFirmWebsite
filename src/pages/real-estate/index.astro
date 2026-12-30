@@ -5,7 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import DealTimeline from '../../components/DealTimeline.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { site } from '../../config/site';
+import { site, otherServices } from '../../config/site';
 import { guideUrl, byOrder, breadcrumbSchema } from '../../lib/guides';
 import Todo from '../../components/Todo.astro';
 
@@ -14,34 +14,28 @@ const intros: Record<string, string> = {
   'buying-a-home': 'Contract review, title, coordination with your lender and representation at closing.',
   'selling-a-home': 'We draft the contract, clear title issues early and get you to a smooth closing.',
   'co-ops-and-condos': 'Board packages, building reviews, recognition agreements and closings with the managing agent.',
-  'short-sales-and-foreclosures': 'Short sale approvals, foreclosure-related sales and bank-owned (REO) purchases.',
+  'short-sales-auctions-and-wholesale': 'Short sale approvals, auction purchases, wholesale deals and bank-owned (REO) purchases.',
   'commercial-real-estate': 'Mixed-use, investment and commercial property purchases, sales and financing.',
 };
-const extra = [
-  { title: 'Lender representation', text: 'We represent banks and lenders at closing, reviewing title and making sure loan documents are properly signed and recorded.', topic: 'lender' },
-  { title: 'Real estate disputes', text: 'Help when a deal goes wrong, such as a disputed down payment or a problem with title or the property.', topic: 'litigation' },
-];
 ---
 <Base
   title="Real Estate Attorney on Staten Island"
-  description="Real estate attorney for buyers, sellers and lenders on Staten Island and across New York City: houses, co-ops, condos, short sales and commercial property."
+  description="Real estate attorney on Staten Island for buyers, sellers, landlords and tenants in New York and New Jersey: houses, co-ops, condos, short sales, auctions, leases and commercial property."
   schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Real Estate', path: '/real-estate/' }])]}
 >
   <PageHero
     eyebrow="Real estate"
     title="Real estate closings, handled with care"
-    lead={`We represent buyers, sellers and lenders in residential and commercial transactions in ${site.serviceArea.short}.`}
+    lead={`We represent buyers and sellers in residential and commercial transactions in ${site.serviceArea.short}, and handle leases, Staten Island landlord-tenant cases and corporation filings.`}
   >
-    <Todo note={site.serviceArea.todo} />
   </PageHero>
 
   <section class="container-page mt-14">
     <h2 class="text-3xl">What we handle</h2>
     <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {pages.map((g) => <ServiceCard title={g.data.cardTitle} text={intros[g.id] ?? g.data.description} href={guideUrl(g)} />)}
-      {extra.map((e) => <ServiceCard title={e.title} text={e.text} href={`/contact/?topic=${e.topic}`} linkLabel="Ask us about it" />)}
+      {otherServices.map((e) => <ServiceCard title={e.title} text={e.text} href={`/contact/?topic=${e.topic}`} linkLabel="Ask us about it" />)}
     </div>
-    <Todo block note="Lender representation and real estate disputes come from the current site. Confirm the firm still takes this work." />
   </section>
 
   <section class="container-page mt-20">

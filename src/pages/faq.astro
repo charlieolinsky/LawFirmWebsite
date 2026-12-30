@@ -6,20 +6,19 @@ import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
 import { faqSchema } from '../lib/guides';
 
-const todo = (note: string) => `<span class="todo">${note}</span>`;
 
 const faqs = [
   {
     q: 'How much do you charge?',
-    a: 'It depends on the matter. Tell us what you need, and we will explain our fee before you decide whether to hire us. ' + todo('How fees are quoted for closings, wills and estates, and whether the first consultation is free (plan question 8)'),
+    a: 'Most of our work is handled for a flat fee, so you know the cost up front. Landlord-tenant matters are the exception and are billed hourly. We explain the fee for your matter before you decide whether to hire us.',
   },
   {
     q: 'What areas do you serve?',
-    a: `We represent clients in ${site.serviceArea.short}. Our office is on Staten Island. ${todo(site.serviceArea.todo)}`,
+    a: `We represent clients in ${site.serviceArea.short}. Our office is on Staten Island, and landlord-tenant cases are for Staten Island properties only. Estate planning and probate are for New York.`,
   },
   {
-    q: 'Can I reach you after hours or on weekends?',
-    a: `${site.afterHours.display} ${todo(site.afterHours.todo)}`,
+    q: 'Can we meet outside regular business hours?',
+    a: site.afterHours.display,
   },
   {
     q: 'Do I really need a lawyer to buy or sell a home in New York?',

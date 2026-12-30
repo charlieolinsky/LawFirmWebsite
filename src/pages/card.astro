@@ -6,7 +6,6 @@
  * sitemap skip it.
  */
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { site, telHref, smsHref, mailHref, showReviewLinks } from '../config/site';
 import Phone from '@lucide/astro/icons/phone';
@@ -53,7 +52,7 @@ const tile = 'flex flex-col items-center gap-1.5 rounded-xl border border-white/
         {showReviewLinks() && <a href={reviewHref} class={outline}><Star class="text-brand-300" aria-hidden="true" /> Leave us a Google review</a>}
       </nav>
 
-      <div class="mt-6 text-ink-950"><Todo block note={site.text.todo} /></div>
+      
       <p class="mt-8 text-center text-xs text-ink-200">Attorney Advertising</p>
     </div>
   </div>
