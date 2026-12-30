@@ -1,6 +1,6 @@
 ---
 title: "New Home, New Will: Updating Your Estate Plan After You Buy"
-cardTitle: New home, new will
+cardTitle: New home, new Will
 description: Buying a home changes your estate. Here is why closing day is a good time to sign or update your will, health care proxy and power of attorney.
 area: estate-planning
 kind: in-depth
