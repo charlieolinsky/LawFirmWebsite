@@ -115,10 +115,12 @@ export const helpTopics = [
   { key: 'buying', label: 'Buying a home or apartment', area: 'Real estate' },
   { key: 'selling', label: 'Selling a home or apartment', area: 'Real estate' },
   { key: 'co-op-condo', label: 'Co-op or condo purchase or sale', area: 'Real estate' },
-  { key: 'short-sale', label: 'Short sale, auction or wholesale deal', area: 'Real estate' },
+  { key: 'short-sale', label: 'Short sale, foreclosure, auction or wholesale deal', area: 'Real estate' },
   { key: 'commercial', label: 'Commercial property', area: 'Real estate' },
   { key: 'leasing', label: 'Residential or commercial lease', area: 'Real estate' },
   { key: 'landlord-tenant', label: 'Landlord-tenant or eviction (Staten Island)', area: 'Real estate' },
+  { key: 'lender', label: 'Lender or bank representation', area: 'Real estate' },
+  { key: 'litigation', label: 'Real estate dispute', area: 'Real estate' },
   { key: 'corporate', label: 'Corporation filing (NY or NJ)', area: 'Business' },
   { key: 'will', label: 'Will or trust', area: 'Estate planning' },
   { key: 'proxy-poa', label: 'Health care proxy or power of attorney', area: 'Estate planning' },
@@ -133,6 +135,8 @@ export const helpTopics = [
 export const otherServices = [
   { title: 'Leasing', text: 'Residential and commercial leases in New York and New Jersey: drafting, review and negotiation.', topic: 'leasing' },
   { title: 'Landlord-tenant and evictions', text: 'Eviction cases and other landlord-tenant matters for properties on Staten Island.', topic: 'landlord-tenant' },
+  { title: 'Lender representation', text: 'We can represent banks and lenders at closing. We take this work case by case, so tell us about your matter.', topic: 'lender' },
+  { title: 'Real estate disputes', text: 'Help when a deal goes wrong, such as a disputed down payment or a title problem. We take disputes case by case.', topic: 'litigation' },
   { title: 'Corporation filings', text: 'Forming a corporation and handling its state filings in New York or New Jersey.', topic: 'corporate' },
 ];
 

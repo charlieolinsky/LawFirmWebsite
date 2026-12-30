@@ -1,6 +1,6 @@
 ---
 title: Buying a Home in New York
-cardTitle: Buying a home
+cardTitle: Buying a home in New York
 description: What a real estate attorney does for a New York home buyer, from reviewing the contract and title to representing you at the closing table.
 area: real-estate
 kind: practice

@@ -1,7 +1,7 @@
 ---
 title: Short Sales, Auctions and Wholesale Transactions
 cardTitle: Short sales, auctions and wholesale
-description: Help with short sales, auction purchases, wholesale and assignment deals, and bank-owned (REO) property in New York and New Jersey.
+description: Help with short sales, foreclosure-related matters, auction purchases, wholesale and assignment deals, and bank-owned (REO) property in New York and New Jersey.
 area: real-estate
 kind: practice
 order: 4
@@ -22,6 +22,10 @@ Some sales follow different rules from a standard closing. A lender may have to 
 ## Short sales
 
 A short sale needs the lender's approval before the sale can close. We work with the seller, the listing agent and the lender's loss mitigation team to submit what the lender needs, review the approval letter, and close before the approval expires.
+
+## Foreclosures
+
+If you are facing foreclosure, or you are a lender or buyer in a foreclosure matter, we review your situation and take these cases case by case. Foreclosures in New York and New Jersey go through the courts and can take a long time. Tell us where things stand, and we will tell you whether we can help.
 
 ## Auction purchases
 

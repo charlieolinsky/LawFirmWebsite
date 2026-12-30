@@ -1,6 +1,6 @@
 ---
 title: Selling a Home in New York
-cardTitle: Selling a home
+cardTitle: Selling a home in New York
 description: How a New York real estate attorney prepares the contract, clears title problems early and gets the seller to a smooth closing.
 area: real-estate
 kind: practice
