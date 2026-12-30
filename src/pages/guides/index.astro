@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { guideUrl, byOrder, areaLabel } from '../../lib/guides';
+
+const all = (await getCollection('guides')).sort(byOrder);
+const inDepth = all.filter((g) => g.data.kind === 'in-depth');
+const groups = (['real-estate', 'estate-planning'] as const).map((area) => ({
+  area,
+  items: all.filter((g) => g.data.kind === 'practice' && g.data.area === area),
+}));
+---
+<Base title="Guides" description="Plain-language guides to buying and selling property, wills, powers of attorney and probate in New York.">
+  <PageHero eyebrow="Guides" title="Plain-language answers to common questions" lead="Written by our office to help you understand the process before you call. Every situation is different, so please treat these as general information, not legal advice." />
+
+  <section class="container-page mt-14">
+    <h2 class="text-3xl">In-depth guides</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {inDepth.map((g) => (
+        <a href={guideUrl(g)} class="card group transition hover:border-ink-300 hover:shadow-md">
+          <p class="eyebrow">{areaLabel[g.data.area]}</p>
+          <h3 class="mt-2 text-xl group-hover:text-brand-600">{g.data.cardTitle}</h3>
+          <p class="mt-2 leading-relaxed text-ink-600">{g.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {groups.map((grp) => (
+    <section class="container-page mt-14">
+      <h2 class="text-3xl">{areaLabel[grp.area]}</h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        {grp.items.map((g) => (
+          <li>
+            <a href={guideUrl(g)} class="block rounded-xl border border-ink-100 bg-white p-5 hover:border-ink-300">
+              <span class="font-serif text-lg font-semibold text-ink-900">{g.data.title}</span>
+              <span class="mt-1 block text-ink-600">{g.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <CtaBand />
+</Base>

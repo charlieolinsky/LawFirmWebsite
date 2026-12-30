@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, fullAddress } from '../config/site';
+---
+<Base title="Disclaimer" description="Attorney advertising disclaimer and terms of use for the Olinsky Law Firm website.">
+  <PageHero title="Disclaimer" />
+  <article class="container-page prose prose-lg mt-10 max-w-3xl prose-headings:font-serif prose-a:text-brand-600">
+    <h2>Attorney advertising</h2>
+    <p>This website may be considered attorney advertising under the New York Rules of Professional Conduct. Prior results do not guarantee a similar outcome.</p>
+    <h2>Not legal advice</h2>
+    <p>The information on this website, including the guides and answers to frequently asked questions, is general information about the law. It is not legal advice about your situation and may not reflect the most recent changes in the law. You should not act on it without speaking to an attorney about your circumstances.</p>
+    <h2>No attorney-client relationship</h2>
+    <p>Using this website, filling out a form, or contacting the firm by phone, text or email does not create an attorney-client relationship. The firm represents a client only after both have agreed to the representation, usually in a written engagement letter. Until then, please do not send confidential or time-sensitive information.</p>
+    <h2>Where we practice</h2>
+    <p>{site.attorney.name} is admitted to practice law in the State of New York and the State of New Jersey. The firm does not seek to represent anyone in a jurisdiction where this website does not comply with local rules.</p>
+    <h2>Not affiliated with similarly named firms</h2>
+    <p>Olinsky Law Firm, P.C. is not affiliated with Olinsky Law Group or any other law firm with a similar name.</p>
+    <h2>Links to other websites</h2>
+    <p>Links to other websites are provided for convenience. The firm is not responsible for their content.</p>
+    <h2>Responsible attorney</h2>
+    <p>{site.attorney.name}, {site.name}, {fullAddress}.</p>
+  </article>
+</Base>

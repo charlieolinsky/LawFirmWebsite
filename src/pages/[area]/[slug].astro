@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import GuidePage from '../../components/GuidePage.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => g.data.kind === 'practice');
+  return guides.map((entry) => ({ params: { area: entry.data.area, slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<GuidePage entry={entry} />
