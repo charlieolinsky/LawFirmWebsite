@@ -6,7 +6,7 @@ area: real-estate
 kind: practice
 order: 6
 topic: buying
-confirm: New Jersey draft for Michele to review. Check that the attorney review, deposit and closing steps match how she handles New Jersey purchases.
+confirm: New Jersey draft. Check that the attorney review, deposit and closing steps match how you handle New Jersey purchases.
 faqs:
   - q: What is attorney review?
     a: When a real estate agent prepares a New Jersey home sale contract, either side's attorney has three business days after delivery of the signed contract to review it. In that time the attorney can approve it, propose changes or cancel it. The contract becomes binding only after attorney review ends.

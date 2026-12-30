@@ -7,7 +7,7 @@ kind: in-depth
 order: 3
 topic: buying
 signed: true
-confirm: New Jersey draft for Michele to review this weekend. Check each step against her New Jersey practice.
+confirm: New Jersey draft. Check each step against how New Jersey closings run in your practice.
 faqs:
   - q: How long does a New Jersey closing take?
     a: For a financed purchase, many closings take place roughly 45 to 60 days after attorney review ends. Cash purchases can be faster. Short sales, estate sales and auctions follow their own timelines.

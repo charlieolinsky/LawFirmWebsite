@@ -6,7 +6,7 @@ area: real-estate
 kind: practice
 order: 7
 topic: selling
-confirm: New Jersey draft for Michele to review. Check the transfer fee and nonresident seller points against how she prepares New Jersey closings.
+confirm: New Jersey draft. Check the transfer fee and nonresident seller points against how you prepare New Jersey closings.
 faqs:
   - q: Who pays New Jersey's realty transfer fee?
     a: The seller. New Jersey charges a realty transfer fee when the deed is recorded. Since July 10, 2025, sellers also pay the separate graduated fee on many sales over $1 million, which buyers used to pay. We estimate both for you early.
