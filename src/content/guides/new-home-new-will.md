@@ -1,7 +1,7 @@
 ---
-title: "New Home, New Will: Updating Your Estate Plan After You Buy"
-cardTitle: New home, new Will
-description: Buying a home changes your estate. Here is why closing day is a good time to sign or update your will, health care proxy and power of attorney.
+title: "New Home, New Trust or Will: Updating Your Estate Plan After You Buy"
+cardTitle: New Home, New Trust or Will
+description: Buying a home changes your estate. Here is why closing day is a good time to sign or update your will or trust, health care proxy and power of attorney.
 area: estate-planning
 kind: in-depth
 order: 2
@@ -34,7 +34,13 @@ For most homeowners we recommend four documents:
 3. **A power of attorney** naming someone to manage your finances, including the house, if you cannot
 4. **Beneficiary designations** on life insurance and retirement accounts that match your will
 
-Some families also benefit from a revocable trust or a transfer-on-death deed so the home can pass without probate.
+## A will or a trust?
+
+A will is enough for many families. It says who inherits the home, but the home still goes through probate in Surrogate's Court before it passes to them.
+
+A revocable living trust can hold the home instead. You keep full control while you are alive, and when you die the person you named as successor trustee can transfer or sell the home without probate. A trust also keeps the details private, since a will becomes public once it is filed for probate, and it can help if you own property in more than one state. Putting the home in a trust means signing a new deed, which we can prepare at or after closing.
+
+Many clients use both: a trust for the home and a will for everything else. In New York, a transfer-on-death deed is another way to pass the home without probate. We will help you decide what fits your family.
 
 ## Do it while it is fresh
 

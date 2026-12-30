@@ -43,4 +43,4 @@ We usually recommend signing a will together with a [health care proxy and power
 
 ## Bought a home recently?
 
-A new home is often the largest asset in an estate, and how it is titled affects what happens to it. Read [New home, new Will](/guides/new-home-new-will/) for what to look at.
+A new home is often the largest asset in an estate, and how it is titled affects what happens to it. Read [New Home, New Trust or Will](/guides/new-home-new-will/) for what to look at.
